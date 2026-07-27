@@ -1,0 +1,13 @@
+{
+  "name": "entry",
+  "version": "1.0.2",
+  "description": "ProtoPE entry module",
+  "main": "",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@ohos/lottie": "2.0.14"
+  },
+  "devDependencies": {},
+  "dynamicDependencies": {}
+}

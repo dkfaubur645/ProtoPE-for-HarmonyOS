@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>icon_start_creatproto</title>
+    <g id="icon_start_creatproto" stroke="none" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        <g id="编组" transform="translate(1.6667, 1.6597)" stroke="#000000">
+            <path d="M15.2,8.54028048 C17.1537073,6.58657317 17.1537073,3.41898778 15.2,1.46528048 C13.2462927,-0.488426826 10.0787073,-0.488426826 8.125,1.46528048 L2.5,7.09028048 L2.5,14.1736138 L9.58333333,14.1736138 L15.2,8.54028048 Z" id="路径" stroke-width="1.5"></path>
+            <line x1="11.6666667" y1="5.00694714" x2="0" y2="16.6736138" id="路径" stroke-width="1.5"></line>
+            <line x1="12.9166667" y1="10.8402805" x2="5.83333333" y2="10.8402805" id="路径" stroke-width="1.5"></line>
+        </g>
+    </g>
+</svg>

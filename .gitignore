@@ -1,0 +1,41 @@
+# HarmonyOS / DevEco Studio
+.idea/
+.local/
+.cxx/
+.hvigor/
+build/
+entry/build/
+node_modules/
+oh_modules/
+**/oh_modules/
+*.hap
+*.app
+*.har
+*.hsp
+
+# Local SDK path (machine-specific)
+local.properties
+*.local.properties
+
+# Signing materials and local secrets
+*.p12
+*.p7b
+*.cer
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Large local release artifacts
+protope-electron/**/*.dmg
+protope-electron/**/*.exe
+protope-electron/dist/
+protope-electron/out/

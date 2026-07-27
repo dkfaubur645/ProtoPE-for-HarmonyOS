@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>icon_start_zj 2</title>
+    <g id="icon_start_zj" stroke="none" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        <g id="编组" transform="translate(1.6667, 1.6667)" stroke="#000000">
+            <circle id="椭圆形" stroke-width="1.5" cx="8.33333333" cy="8.33333333" r="8.33333333"></circle>
+            <polyline id="路径" stroke-width="1.5" points="8.33333333 3.33333333 8.33333333 8.33333333 11.6666667 10"></polyline>
+        </g>
+    </g>
+</svg>

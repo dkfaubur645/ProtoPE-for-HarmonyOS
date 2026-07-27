@@ -1,0 +1,102 @@
+.chat-code-block .hljs {
+  background: transparent;
+  color: var(--color-foreground);
+}
+
+[data-theme='light'] .chat-code-block .hljs-comment,
+[data-theme='light'] .chat-code-block .hljs-quote {
+  color: #6a737d;
+  font-style: italic;
+}
+
+[data-theme='light'] .chat-code-block .hljs-keyword,
+[data-theme='light'] .chat-code-block .hljs-selector-tag {
+  color: #0033b3;
+  font-weight: 600;
+}
+
+[data-theme='light'] .chat-code-block .hljs-title,
+[data-theme='light'] .chat-code-block .hljs-section,
+[data-theme='light'] .chat-code-block .hljs-type {
+  color: #b75501;
+}
+
+[data-theme='light'] .chat-code-block .hljs-string,
+[data-theme='light'] .chat-code-block .hljs-meta .hljs-string {
+  color: #0a3069;
+}
+
+[data-theme='light'] .chat-code-block .hljs-number,
+[data-theme='light'] .chat-code-block .hljs-literal {
+  color: #0550ae;
+}
+
+[data-theme='light'] .chat-code-block .hljs-built_in,
+[data-theme='light'] .chat-code-block .hljs-name,
+[data-theme='light'] .chat-code-block .hljs-attr {
+  color: #067d68;
+}
+
+[data-theme='light'] .chat-code-block .hljs-function .hljs-title,
+[data-theme='light'] .chat-code-block .hljs-title.function_ {
+  color: #7a3e9d;
+}
+
+[data-theme='light'] .chat-code-block .hljs-variable,
+[data-theme='light'] .chat-code-block .hljs-template-variable {
+  color: #871094;
+}
+
+[data-theme='light'] .chat-code-block .hljs-operator,
+[data-theme='light'] .chat-code-block .hljs-punctuation {
+  color: #0b6f8a;
+}
+
+[data-theme='dark'] .chat-code-block .hljs-comment,
+[data-theme='dark'] .chat-code-block .hljs-quote {
+  color: #8b949e;
+  font-style: italic;
+}
+
+[data-theme='dark'] .chat-code-block .hljs-keyword,
+[data-theme='dark'] .chat-code-block .hljs-selector-tag {
+  color: #ff7b72;
+  font-weight: 600;
+}
+
+[data-theme='dark'] .chat-code-block .hljs-title,
+[data-theme='dark'] .chat-code-block .hljs-section,
+[data-theme='dark'] .chat-code-block .hljs-type {
+  color: #ffa657;
+}
+
+[data-theme='dark'] .chat-code-block .hljs-string,
+[data-theme='dark'] .chat-code-block .hljs-meta .hljs-string {
+  color: #a5d6ff;
+}
+
+[data-theme='dark'] .chat-code-block .hljs-number,
+[data-theme='dark'] .chat-code-block .hljs-literal {
+  color: #79c0ff;
+}
+
+[data-theme='dark'] .chat-code-block .hljs-built_in,
+[data-theme='dark'] .chat-code-block .hljs-name,
+[data-theme='dark'] .chat-code-block .hljs-attr {
+  color: #79c0ff;
+}
+
+[data-theme='dark'] .chat-code-block .hljs-function .hljs-title,
+[data-theme='dark'] .chat-code-block .hljs-title.function_ {
+  color: #d2a8ff;
+}
+
+[data-theme='dark'] .chat-code-block .hljs-variable,
+[data-theme='dark'] .chat-code-block .hljs-template-variable {
+  color: #d2a8ff;
+}
+
+[data-theme='dark'] .chat-code-block .hljs-operator,
+[data-theme='dark'] .chat-code-block .hljs-punctuation {
+  color: #79c0ff;
+}

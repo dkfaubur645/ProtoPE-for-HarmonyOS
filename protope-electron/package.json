@@ -1,0 +1,232 @@
+{
+  "name": "protope",
+  "version": "1.20.28",
+  "description": "Electron AI prototype design tool",
+  "type": "module",
+  "main": "./out/main/index.js",
+  "author": "ProtoPE",
+  "license": "MIT",
+  "build": {
+    "appId": "com.protope.app",
+    "productName": "ProtoPE",
+    "directories": {
+      "buildResources": "icon",
+      "output": "."
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "icon/macos",
+        "to": "icon/macos"
+      },
+      {
+        "from": "icon/Appicon.ico",
+        "to": "icon/Appicon.ico"
+      },
+      {
+        "from": "icon/iconTemplate.png",
+        "to": "icon/iconTemplate.png"
+      },
+      {
+        "from": "icon/iconTemplate@2x.png",
+        "to": "icon/iconTemplate@2x.png"
+      },
+      {
+        "from": "icon/iconTemplate.ico",
+        "to": "icon/iconTemplate.ico"
+      },
+      {
+        "from": "icon/icon_fileicon_edit.icns",
+        "to": "icon/icon_fileicon_edit.icns"
+      },
+      {
+        "from": "icon/icon_fileicon_edit.ico",
+        "to": "icon/icon_fileicon_edit.ico"
+      },
+      {
+        "from": "icon/icon_fileicon_preview.icns",
+        "to": "icon/icon_fileicon_preview.icns"
+      },
+      {
+        "from": "icon/icon_fileicon_preview.ico",
+        "to": "icon/icon_fileicon_preview.ico"
+      },
+      {
+        "from": "icon/icon_fileicon_excalidraw.icns",
+        "to": "icon/icon_fileicon_excalidraw.icns"
+      },
+      {
+        "from": "icon/icon_fileicon_excalidraw.ico",
+        "to": "icon/icon_fileicon_excalidraw.ico"
+      },
+      {
+        "from": "icon/icon_fileicon_template.icns",
+        "to": "icon/icon_fileicon_template.icns"
+      },
+      {
+        "from": "icon/icon_fileicon_template.ico",
+        "to": "icon/icon_fileicon_template.ico"
+      }
+    ],
+    "mac": {
+      "icon": "icon/macos/AppIcon.icns",
+      "category": "public.app-category.developer-tools",
+      "fileAssociations": [
+        {
+          "ext": "protope",
+          "name": "ProtoPE Editable Project",
+          "description": "ProtoPE 可编辑项目",
+          "role": "Editor",
+          "icon": "icon/icon_fileicon_edit.icns"
+        },
+        {
+          "ext": "protopep",
+          "name": "ProtoPE Preview Project",
+          "description": "ProtoPE 只读预览项目",
+          "role": "Viewer",
+          "icon": "icon/icon_fileicon_preview.icns"
+        },
+        {
+          "ext": "protopet",
+          "name": "ProtoPE Template",
+          "description": "ProtoPE 模板",
+          "role": "Editor",
+          "icon": "icon/icon_fileicon_template.icns"
+        },
+        {
+          "ext": "excalidraw",
+          "name": "ProtoPE Excalidraw Diagram",
+          "description": "ProtoPE 图表文件",
+          "role": "Editor",
+          "icon": "icon/icon_fileicon_excalidraw.icns"
+        }
+      ],
+      "extendInfo": {
+        "CFBundleName": "ProtoPE",
+        "CFBundleDisplayName": "ProtoPE"
+      },
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "icon": "icon/Appicon.ico",
+      "fileAssociations": [
+        {
+          "ext": "protope",
+          "name": "ProtoPE Editable Project",
+          "description": "ProtoPE 可编辑项目",
+          "role": "Editor",
+          "icon": "icon/icon_fileicon_edit.ico"
+        },
+        {
+          "ext": "protopep",
+          "name": "ProtoPE Preview Project",
+          "description": "ProtoPE 只读预览项目",
+          "role": "Viewer",
+          "icon": "icon/icon_fileicon_preview.ico"
+        },
+        {
+          "ext": "protopet",
+          "name": "ProtoPE Template",
+          "description": "ProtoPE 模板",
+          "role": "Editor",
+          "icon": "icon/icon_fileicon_template.ico"
+        },
+        {
+          "ext": "excalidraw",
+          "name": "ProtoPE Excalidraw Diagram",
+          "description": "ProtoPE 图表文件",
+          "role": "Editor",
+          "icon": "icon/icon_fileicon_excalidraw.ico"
+        }
+      ],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "node scripts/sync-version.mjs && node scripts/clean-out.mjs && electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tsconfig.node.json",
+    "prepare:pdf-font": "node scripts/generate-pdf-font.mjs",
+    "dist": "bash dist.sh",
+    "dist:all": "npm run dist",
+    "dist:win": "npm run build && electron-builder --win --x64 -c.directories.output=/tmp/protope-eb-out-win && cp \"/tmp/protope-eb-out-win/ProtoPE Setup $(node -p \"require('./package.json').version\").exe\" .",
+    "dist:mac-intel": "npm run build && electron-builder --mac dmg:x64 -c.directories.output=/tmp/protope-eb-out-mac-intel && cp /tmp/protope-eb-out-mac-intel/ProtoPE-$(node -p \"require('./package.json').version\").dmg .",
+    "dist:mac-arm": "npm run build && electron-builder --mac dmg:arm64 -c.directories.output=/tmp/protope-eb-out-mac-arm && cp /tmp/protope-eb-out-mac-arm/ProtoPE-$(node -p \"require('./package.json').version\")-arm64.dmg ."
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.10.3",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.11",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/language": "^6.12.3",
+    "@codemirror/state": "^6.6.0",
+    "@codemirror/view": "^6.43.0",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@mdxeditor/editor": "^4.0.1",
+    "@tanstack/react-virtual": "^3.13.26",
+    "archiver": "^8.0.0",
+    "chokidar": "^5.0.0",
+    "echarts": "^6.1.0",
+    "echarts-wordcloud": "^2.1.0",
+    "extract-zip": "^2.0.1",
+    "framer-motion": "^11.15.0",
+    "highlight.js": "^11.11.1",
+    "jspdf": "^4.2.1",
+    "katex": "^0.17.0",
+    "mammoth": "^1.12.0",
+    "marked": "^18.0.4",
+    "mermaid": "^11.15.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-raw": "^7.0.0",
+    "remark-gfm": "^4.0.0",
+    "remark-math": "^6.0.0",
+    "svg2pdf.js": "^2.7.0",
+    "xlsx": "^0.18.5",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@fontsource/noto-sans-sc": "^5.2.9",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "fonteditor-core": "^2.6.3",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  }
+}

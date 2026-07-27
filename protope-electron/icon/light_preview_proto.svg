@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>light_preview_proto</title>
+    <g id="light_preview_proto" stroke="none" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        <g id="编组" transform="translate(1.3333, 1.3333)" stroke="#000000">
+            <path d="M6.66666667,0 C2.98476667,0 0,2.98476667 0,6.66666667 C0,10.3485667 2.98476667,13.3333333 6.66666667,13.3333333 L6.66666667,0 Z" id="路径" stroke-width="1.5"></path>
+            <path d="M6.66666667,0 C10.3485667,0 13.3333333,2.98476667 13.3333333,6.66666667 C13.3333333,10.3485667 10.3485667,13.3333333 6.66666667,13.3333333 L6.66666667,0 Z" id="路径" stroke-width="1.5" opacity="0.5"></path>
+            <line x1="6.66666667" y1="10.6666667" x2="1.66666667" y2="10.6666667" id="路径" stroke-width="1.5"></line>
+            <line x1="6.66666667" y1="8" x2="0.333333333" y2="8" id="路径" stroke-width="1.5"></line>
+            <line x1="6.66666667" y1="5.33333333" x2="0.333333333" y2="5.33333333" id="路径" stroke-width="1.5"></line>
+            <line x1="6.66666667" y1="2.66666667" x2="1.66666667" y2="2.66666667" id="路径" stroke-width="1.5"></line>
+        </g>
+    </g>
+</svg>

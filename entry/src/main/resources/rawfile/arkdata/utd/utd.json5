@@ -1,0 +1,46 @@
+{
+  "UniformDataTypeDeclarations": [
+    {
+      "TypeId": "com.protope.app.protope",
+      "BelongingToTypes": [
+        "general.zip-archive"
+      ],
+      "FilenameExtensions": [
+        ".protope"
+      ],
+      "MIMETypes": [
+        "application/x-protope"
+      ],
+      "Description": "ProtoPE editable project package",
+      "ReferenceURL": ""
+    },
+    {
+      "TypeId": "com.protope.app.protopep",
+      "BelongingToTypes": [
+        "general.zip-archive"
+      ],
+      "FilenameExtensions": [
+        ".protopep"
+      ],
+      "MIMETypes": [
+        "application/x-protopep"
+      ],
+      "Description": "ProtoPE preview-only project package",
+      "ReferenceURL": ""
+    },
+    {
+      "TypeId": "com.protope.app.protopet",
+      "BelongingToTypes": [
+        "general.zip-archive"
+      ],
+      "FilenameExtensions": [
+        ".protopet"
+      ],
+      "MIMETypes": [
+        "application/x-protopet"
+      ],
+      "Description": "ProtoPE template project package",
+      "ReferenceURL": ""
+    }
+  ]
+}

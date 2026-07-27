@@ -1,0 +1,208 @@
+# ProtoPE - Cursor AI 工作规则
+
+本文件用于规范 AI（Cursor）在 ProtoPE 工程中的代码生成与修改行为。所有规则按祈使句给出，必须严格遵守。
+
+---
+
+## 1. 技术约束（Technical Constraints）
+
+- 使用 **TypeScript ^5.7**，所有新文件必须是 `.ts` 或 `.tsx`，禁止新增 `.js`/`.jsx`（脚本目录 `scripts/` 除外）。
+- 启用 `strict: true`，**禁止使用 `any`**；确需逃逸时使用 `unknown` 并显式收窄，或在注释中说明理由。
+- 目标 `ES2022`、`module: ESNext`、`moduleResolution: bundler`。新代码必须使用 ESM `import/export` 语法。
+- **Electron ^33** 三段式架构，新代码必须明确属于以下进程之一并放入对应目录：
+  - `src/main/`：Node API，ESM
+  - `src/preload/`：CJS（Vite 强制输出 CJS），仅做 `contextBridge` 桥接
+  - `src/renderer/`：浏览器环境，React 18，ESM
+- **React ^18.3**：仅使用函数式组件 + Hooks，禁止 class 组件。
+- **Zustand ^5**：所有跨组件状态必须放入 `src/renderer/stores/`，禁止使用 Redux、MobX、Context-only 方案。
+- **TailwindCSS ^3.4**：样式优先使用 Tailwind utility class，禁止新增独立 CSS 模块文件；自定义颜色必须通过 `var(--color-*)` 引用，禁止硬编码十六进制值。
+- **CodeMirror 6**：代码编辑场景必须使用 `@codemirror/*` 系列，禁止引入 Monaco 或其他编辑器。
+- **构建工具**：必须使用 `electron-vite`，禁止绕过 `electron.vite.config.ts` 增加独立 Webpack/Rollup 配置。
+- **依赖安装**：使用 npm（仓库已设 `legacy-peer-deps=true`）；新增依赖需评估是否能复用现有依赖（如 marked、mermaid、echarts、jspdf 等）。
+- **无 ESLint / Prettier**：不要新增 lint 配置文件；保持与既有代码一致的缩进（2 空格）、单引号、无分号风格（以邻近文件为准）。
+
+---
+
+## 2. 代码风格（Code Style）
+
+### 命名规范
+- **文件名**：
+  - React 组件 / Class：`PascalCase.tsx`（如 `ChatPanel.tsx`、`WindowManager.ts`）
+  - Hooks：`useXxx.ts`（如 `useProject.ts`）
+  - Stores：`useXxxStore.ts`（如 `useChatStore.ts`）
+  - IPC handlers：`xxx.handler.ts`（如 `ai.handler.ts`）
+  - Services：`XxxService.ts`（如 `FileService.ts`）
+  - 工具/纯函数模块：`camelCase.ts`
+- **变量与函数**：`camelCase`；常量 `UPPER_SNAKE_CASE`；React 组件 / 类型 / 接口 `PascalCase`。
+- **类型**：优先使用 `type` 别名；表达对象 shape 也可使用 `interface`；保持与同目录文件一致。
+- **导出**：组件使用具名导出（`export function ChatPanel`），避免默认导出，便于自动重命名。
+
+### 路径与别名
+- 必须使用路径别名引入，禁止深层相对路径（`../../../`）：
+  - `@shared/*` → `src/shared/*`（三端通用）
+  - `@renderer/*` → `src/renderer/*`（仅渲染进程）
+  - `@icon/*` → `icon/*`（仅渲染进程）
+- 跨进程类型必须放在 `src/shared/types/`，禁止从 `src/main/` 直接 import 到 `src/renderer/`。
+
+### 注释
+- **禁止写流水账注释**（如 `// 导入模块`、`// 调用函数`、`// 返回结果`）。
+- 仅在以下场景写注释：解释非显而易见的意图、权衡取舍、外部约束、Electron/IPC 边界限制、AI Prompt 设计意图。
+- 公共 API、IPC channel、Provider 适配器使用 JSDoc 简要说明用途。
+- 注释允许中英文，与文件已有语言保持一致；`src/shared/constants.ts` 等以中文注释为主，需保持。
+
+### 文件组织
+- 单文件不超过 ~500 行；超出时按职责拆分（如 `XxxPanel.tsx` → `XxxPanel.tsx` + `XxxPanelHeader.tsx`）。
+- 同目录下私有工具放 `xxxUtils.ts`；跨模块共享放 `src/renderer/utils/` 或 `src/shared/`。
+- 新增 React 组件按业务域归类到 `src/renderer/components/<domain>/`（已有：`chat | editor | export | file-tree | home | preview | requirements | settings | titlebar | ui | agent | layout`）。
+---
+
+## 3. 最佳实践（Best Practices）
+
+### IPC 通信
+- **所有 IPC channel 名称必须定义在 `src/shared/ipc/channels.ts` 的 `IPC_CHANNELS` 常量中**，禁止在 handler / preload / renderer 中硬编码字符串。
+- 新增 IPC 流程：
+  1. 在 `src/shared/ipc/channels.ts` 添加常量；
+  2. 在 `src/shared/types/api.ts` 添加请求/响应类型；
+  3. 在 `src/main/ipc/handlers/` 新增/扩展 handler，并在 `src/main/ipc/register.ts` 注册；
+  4. 在 `src/preload/index.ts` 通过 `contextBridge.exposeInMainWorld('protope', ...)` 暴露；
+  5. 渲染端通过 `window.protope.*` 调用，类型来自 `@shared/types/api`。
+- 单向请求/响应使用 `ipcRenderer.invoke` + `ipcMain.handle`；流式事件（如 `ai:stream-chunk` / `ai:stream-end` / `ai:stream-error`）使用 `ipcRenderer.on` 监听并返回取消函数。
+- 禁止在渲染进程直接使用 Node API（`fs`、`path`、`child_process` 等），所有文件 / 系统操作必须经 IPC 走主进程。
+
+### 状态管理
+- 新建 store 时使用 `create<State & Actions>()(...)` 形式，并放入 `src/renderer/stores/`。
+- **需要持久化的 store 必须使用 `createMainBackedStorage`**（写入 Main 进程 `userData` 目录），禁止直接使用 `localStorage`/`sessionStorage` 持久化用户偏好。
+- 主题/外观相关状态走 `useThemeStore`，driver 是 CSS 自定义属性；新主题色必须先在 CSS 变量中声明，再通过 `tailwind.config.js` 的 `var(--color-*)` 暴露。
+- 避免在组件内 `useState` 复制 store 字段；使用 selector + 浅比较订阅最小字段。
+
+### AI / Provider
+- 新增大模型 Provider 必须实现 `src/main/ai/adapters/ProviderAdapter.ts` 接口；OpenAI 兼容服务统一走 `OpenAICompatibleAdapter.ts`。
+- 在 `src/main/ai/providerRegistry.ts` 注册 Provider 元信息（id、displayName、defaultBaseUrl、是否支持联网搜索等）。
+- 流式响应通过 `StreamManager` 调度，禁止在 handler 中直接处理 chunk 状态机。
+- AI 写入文件必须走 `FileGenerationEngine` + `GENERATION_APPLY` / `GENERATION_APPLY_FROM_AI` 通道，并与 `FileWatcher` 协作避免回环通知。
+- AI 可写入的扩展名严格限制在 `PROTOTYPE_AI_WRITABLE_EXTENSIONS`（HTML/CSS/JS + 文本资产），**二进制资源（图片/字体/音视频/Office）禁止由 AI 生成**，只能由用户在资源管理器上传。
+- AI 上下文 / 记忆走 `src/main/ai/memory/ContextMemory.ts`，禁止在 handler 内自行拼装历史。
+- 联网搜索通过 `src/main/ai/webSearch/WebSearchService.ts` + 适配器（`bochaAdapter` / `metasoAdapter`），新增 Provider 复用同一接口。
+
+### 文件系统与项目
+- 项目元数据写入根目录 `.protope.json`，历史/需求/快照写入 `.protope/` 子目录。
+- 忽略文件名集合在 `IGNORED_NAMES` 常量中维护（`.DS_Store`、`node_modules`、`.protope.json`、`.protope`）；遍历目录时必须过滤。
+- 文件监听使用 chokidar，所有 watcher 通过 `fileWatcherService` 统一管理；新增写入路径时必须确认是否需要触发或抑制通知。
+- **禁止在服务函数中手动调用 `useFileTreeStore.setTree` 刷新文件树**。chokidar 的 `FILE_CHANGED` 事件会自动触发 `useFileWatcher` → `setTree`，手动刷新会与 chokidar 形成两路并发状态更新。如果 effect 依赖 `tree`，则每次 `setTree` 都会触发 effect 重跑 → 再次调用服务 → 再次 `setTree`，形成反馈环导致 React 无限重渲染直至白屏崩溃。
+  - 正确做法：写盘后依赖 chokidar 自动刷新文件树；effect 中需要读取 tree 最新值时使用 `useRef` 而非将 `tree` 放入依赖数组。
+  - 如果确实需要写盘后立即看到文件（如新创建的 `.md` 需要立刻出现在资源管理器），应通过 `useFileWatcher` 的 `awaitWriteFinish` 配置（已设 200ms stabilityThreshold）自然等待，而不是手动调用 `setTree`。
+- `.protope` 包通过 `ProtopePackageService` 打包，遵循 `manifest.json` + `prototype/` + `meta/` 结构，包版本常量为 `PROTOPE_PACKAGE_VERSION`。
+- 预览服务器使用 `127.0.0.1` + 随机端口；优先使用内存覆盖（`PREVIEW_SERVER_SET_OVERRIDE`）展示未保存内容，避免无谓落盘。
+
+### 窗口
+- 三类窗口共用 `WindowManager`，通过 hash 路由区分：`#/`（主窗）、`#expert`（专家）、`#help-manual`（帮助）。
+- 所有窗口都是 frameless，必须配套渲染 `src/renderer/components/titlebar/` 的自定义标题栏。
+- 新建窗口时复用 `DEFAULT_WINDOW` / `EXPERT_WINDOW` / `HELP_MANUAL_WINDOW` 尺寸常量，禁止散落魔数。
+
+### 组件
+- 必须是函数式组件 + Hooks；不要在组件中写副作用初始化逻辑，使用 `useEffect` / 自定义 Hook。
+- 长列表（聊天历史、文件树、需求项等）≥ 100 项必须使用 `@tanstack/react-virtual` 虚拟化。
+- 拖拽交互统一使用 `@dnd-kit/core` + `@dnd-kit/utilities`。
+- 动效使用 `framer-motion`；保持 motion variants 简洁，避免在 children 中创建大量 motion 节点。
+- Markdown 渲染必须走 `ChatMarkdown.tsx` 封装，包含 `remark-gfm` / `remark-math` / `rehype-katex` 与 highlight.js 高亮配置；禁止重新拼装 `react-markdown` 管道。
+- 图表渲染使用 `ChatDiagramBlock` / `ChatEchartsBlock`，主题/配色统一来自 `echartsTheme.ts` / `mermaidConfig.ts`。
+
+### 浮层 / 气泡 / 弹出菜单（Floating UI）
+- 所有非模态浮层（Bubble / Popover / Floating Menu / 上下文菜单 / 提示卡）必须支持「点击外部即关闭」交互；统一使用 `src/renderer/hooks/useDismissOnOutsideInteract.ts`，禁止在组件内再自行实现 `addEventListener('click' | 'mousedown', ..., true)` + Escape 监听的逻辑。
+- 浮层根节点必须：
+  1. 通过 `ref` 传给 `useDismissOnOutsideInteract`；
+  2. 阻断内部交互冒泡：`onMouseDown`, `onPointerDown`, `onWheel`, `onClick` 都要 `stopPropagation`，避免触发宿主画布的拖拽 / 缩放 / 自身点击外关闭逻辑；
+  3. 使用 `position: fixed` + `zIndex >= 200`，置于 `motion.div`（`framer-motion`）内以保持入场/退场动画一致。
+- 默认关闭触发：
+  - 左键 mousedown 在浮层与其 `ignore` 列表之外 → 关闭；
+  - 右键 `contextmenu` 在浮层之外 → 关闭；
+  - 按下 `Escape`（焦点不在浮层内可编辑控件中时）→ 关闭；
+  - 焦点切到外部 `<iframe>`（如画布卡片）→ 关闭（处理跨源 iframe 内点击事件不冒泡的浏览器限制）。
+- 触发按钮若位于浮层之外（如标题栏的「查看需求」按钮），请通过 `ignore: [triggerRef]` 传入，防止打开瞬间被立即关闭。
+- 浮层内的可输入元素（`input` / `textarea` / `contenteditable`）按下 Escape 时，Hook 会优先让浏览器处理（如清空 IME 候选）；如需"Escape 强制关闭"，自行在组件内 `onKeyDown` 加判断。
+- 不要为单个浮层场景再造轮子；如果未来需要"hover 即关闭""失焦延迟关闭"等非标准变体，请在 `useDismissOnOutsideInteract` 中以可选项形式扩展，而不是新建并行 Hook。
+
+### 错误处理
+- IPC handler 必须 try/catch，统一返回 `{ ok: true, data } | { ok: false, error }` 形态（参考既有 handler），禁止抛出未捕获异常导致渲染端 `invoke` 拒绝。
+- 流式错误通过 `AI_STREAM_ERROR` 通道传递，前端在 `useChatStore` 中处理回退状态。
+- 用户可见错误必须经过 i18n 友好处理，禁止把英文堆栈直接显示给用户。
+
+### 安全
+- `contextIsolation` 必须保持开启；preload 仅暴露白名单方法，禁止透传 `ipcRenderer`、`require`、`process` 等到渲染端。
+- AI 生成的 HTML 在预览服务器渲染前，可由 `PreviewServerService` 注入运行时；禁止在主窗中直接执行未沙箱化的远程脚本。
+- 上传文件大小限制：`REQUIREMENT_ATTACHMENT_MAX_BYTES = 100 MB`，所有上传链路必须复用该常量。
+
+### 构建与发布
+- 修改 `electron.vite.config.ts` 时，必须同时确认 `tsconfig.web.json` / `tsconfig.node.json` 的 `include` 与 `paths` 一致。
+- preload 输出必须保持 `format: 'cjs'`，禁止改为 ESM（Electron preload 在多数版本中要求 CJS）。
+- 新增 Mermaid 子模块或动态 import 时，确认是否需要加入 `optimizeDeps.include`。
+- 不要新增 ESLint / Prettier 配置文件（项目刻意不引入）。
+- 不要修改 `dist:*` 脚本中的 `CSC_IDENTITY_AUTO_DISCOVERY=false`（项目暂未配置代码签名）。
+
+### 测试
+- 项目无 Jest/Vitest 等测试框架。新增逻辑请以 `scripts/<feature>-smoke.mjs` + `scripts/<feature>-smoke-entry.ts` 形式补充 smoke 脚本，参考 `chart-logic-smoke.mjs`、`recent-projects-smoke.mjs` 等既有命名风格。
+- 不要无故引入测试框架；如确需引入，先在 issue / PR 中与维护者达成一致。
+
+### 已知排除目录
+- 修改 `src/renderer/hooks/useProject.ts`、`useAI.ts`、`components/layout/**`、`components/agent/**` 时，注意它们**被 `tsconfig.web.json` 主动排除**；`npm run typecheck` 不会覆盖。改动时应尽量同步修复类型错误，避免污染面积扩大。
+
+---
+
+## 4. 业务上下文（Domain Model）
+
+帮助 AI 在生成代码时保持业务术语与领域概念一致。
+
+### 核心概念
+- **Project（项目）**：一个原型项目，对应文件系统中的一个目录，根目录有 `.protope.json` 元数据文件和 `.protope/` 子目录（存放聊天历史 `chat-history.json`、需求 `需求明细.json`、附件 `requirements-attachments/` 等）。
+- **Prototype（原型）**：项目中由 HTML/CSS/JS + 文本资产构成的可运行 Web 应用，由 AI 生成或用户手工编辑。
+- **Asset（资产）**：用户上传的二进制资源（PDF / DOCX / XLSX / 图片 / 视频）。AI **只能引用，不能改写**。
+- **`.protope` Package（项目包）**：自定义 ZIP 包，结构为 `manifest.json` + `prototype/` + `meta/`，扩展名 `.protope`，用于分发与归档；支持「预览模式」与「可编辑模式」。
+- **Provider（模型供应商）**：抽象出 LLM 后端，包括 DeepSeek、Qwen、Ollama 本地模型等，全部通过 OpenAI 兼容协议交互。
+- **Web Search Provider**：联网搜索后端，目前实现 Bocha、Metaso 两个适配器。
+- **Chat（主对话）**：原型设计主线对话，伴随文件生成；消息形态包括 Plan 确认气泡、Task 任务气泡、Step 步骤气泡、思考过程气泡等。
+- **Expert Chat（专家对话）**：独立窗口的咨询型对话，**不生成文件**，仅用于 UI/UX 建议，会话持久化在 `userData/expert-chat/conversations.json`。
+- **Requirement（需求项）**：从预览页面元素上下文创建的需求记录，支持 Markdown 富文本、附件（≤100MB）、AI 润色，存于 `.protope/需求明细.json`。
+- **Generation Plan（生成计划）**：AI 在写文件前生成的计划清单，需用户在 `ChatPlanConfirmBubble` 中确认后才会落盘。
+- **Write Permission（写入权限）**：在用户首次允许 AI 写盘前会弹出 `WritePermissionPrompt`，由 `useWritePermissionStore` 跟踪状态。
+- **Preview Server（预览服务器）**：本地 `127.0.0.1` HTTP 服务器，支持运行时脚本注入与内存覆盖；窗口内的预览面板与外部浏览器共用。
+- **File Watcher（文件监听）**：基于 chokidar，监听项目目录变化并同步到 `useFileTreeStore`；AI 生成流程必须协同避免回环触发。
+- **Shortcut（快捷键）**：由 `useShortcutStore` 维护，通过 `SHORTCUTS_SYNC` 通道同步到主进程注册全局快捷键。
+- **Theme（主题）**：`useThemeStore` 解析为 `light` / `dark`，写入 `:root` 上的 CSS 自定义属性，TailwindCSS 颜色全部映射到 `var(--color-*)`。
+
+### 关键目录约定
+- `.protope.json`：项目元数据（项目根）
+- `.protope/`：项目内部数据（聊天/需求/历史/附件）
+- `userData/expert-chat/`：专家对话持久化
+- `userData/user-preferences/`：跨项目用户偏好
+
+### 文件扩展名白名单
+- **AI 可写**：`.html .css .js .svg .json .csv .md .txt .xml`
+- **用户可上传**：`.pdf .doc .docx .xls .xlsx .jpg .jpeg .png .webp .mp4`
+- **始终忽略**：`.DS_Store`、`node_modules`、`.protope.json`、`.protope`
+
+### 窗口路由
+- `#/` → 主窗（项目工作区：文件树 + 聊天 + 编辑器 + 预览 + 需求）
+- `#expert` → 专家对话窗口
+- `#help-manual` → 帮助手册窗口
+
+---
+
+## 5. 不要做（Don'ts）
+
+- 不要在渲染端直接 `import` 主进程模块或 Node 内置模块。
+- 不要硬编码 IPC channel 字符串、窗口尺寸、文件扩展名集合、目录名（统一在 `@shared/constants` / `@shared/ipc/channels`）。
+- 不要让 AI 生成或修改二进制资源；不要绕过 `FileGenerationEngine` 直接写文件。
+- 不要在 preload 中暴露 `ipcRenderer` 原对象或 `require` 函数。
+- 不要在持久化 store 中使用 `localStorage`（应使用 `createMainBackedStorage`）。
+- 不要新增 ESLint / Prettier / Jest 等工具链而不与维护者确认。
+- 不要修改 `website/` 目录的构建配置以影响 Electron 主工程（两者解耦）。
+- 不要为 `tsconfig.web.json` 排除清单之外的文件引入新的类型错误。
+- 不要在代码中写「解释这次改了什么」的注释；提交信息才是表达变更意图的地方。
+
+---
+
+## 6. 需人工补充
+
+- 各 LLM Provider 的默认 baseUrl / 模型 ID 默认值（请参考 `src/main/ai/providerRegistry.ts` 实际实现并在需要时补充到本规则）。
+- 代码签名、自动更新、CI/CD 流程（当前仓库未配置）。
+- 国际化（i18n）方案与 locale 文件（当前以中文为主，未见独立 i18n 框架）。

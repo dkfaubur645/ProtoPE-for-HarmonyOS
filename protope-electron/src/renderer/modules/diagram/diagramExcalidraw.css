@@ -1,0 +1,503 @@
+.protope-diagram-canvas {
+  --color-background: #ffffff;
+  --color-primary: var(--color-accent);
+  --color-primary-darker: var(--color-accent-hover);
+  --color-primary-darkest: var(--color-foreground);
+  --color-primary-light: var(--color-accent-muted);
+  --color-surface-primary-container: var(--color-accent-muted);
+  --button-hover-bg: var(--color-border-subtle);
+  --island-bg-color: var(--color-surface-elevated);
+  --default-border-color: var(--color-border-subtle);
+  --popup-bg-color: var(--color-surface-elevated);
+  --popup-text-color: var(--color-foreground);
+  --input-bg-color: var(--color-surface);
+  --input-border-color: var(--color-border-subtle);
+  --select-highlight-color: var(--color-accent-muted);
+  --sidebar-bg-color: var(--color-glass);
+  --color-gray-10: var(--color-background);
+  --color-gray-20: var(--color-surface);
+  --color-gray-30: var(--color-border-subtle);
+  --color-gray-40: var(--color-border);
+  --color-gray-70: var(--color-foreground-muted);
+  --color-gray-80: var(--color-foreground);
+  --color-gray-100: var(--color-foreground);
+}
+
+[data-theme='dark'] .protope-diagram-canvas {
+  --color-background: #000000;
+}
+
+.protope-diagram-canvas .excalidraw {
+  color: var(--color-foreground);
+  font-family: inherit;
+  --color-primary: var(--color-accent);
+  --color-primary-darker: var(--color-accent-hover);
+  --color-primary-darkest: var(--color-foreground);
+  --color-primary-light: var(--color-accent-muted);
+  --color-surface-primary-container: var(--color-accent-muted);
+  --button-hover-bg: var(--color-border-subtle);
+  --island-bg-color: var(--color-surface-elevated);
+  --default-border-color: var(--color-border-subtle);
+  --popup-bg-color: var(--color-surface-elevated);
+  --input-bg-color: var(--color-surface);
+}
+
+.protope-diagram-canvas .excalidraw .layer-ui__wrapper__footer-left,
+.protope-diagram-canvas .excalidraw .layer-ui__wrapper__footer-right,
+.protope-diagram-canvas .excalidraw .HelpButton,
+.protope-diagram-canvas .excalidraw .help-icon,
+.protope-diagram-canvas .excalidraw .library-button,
+.protope-diagram-canvas .excalidraw [data-testid='library-button'],
+.protope-diagram-canvas .excalidraw [aria-label='Library'],
+.protope-diagram-canvas .excalidraw [aria-label='Help'],
+.protope-diagram-canvas .excalidraw [aria-label='Zoom in'],
+.protope-diagram-canvas .excalidraw [aria-label='Zoom out'],
+.protope-diagram-canvas .excalidraw .App-menu_top [aria-label='素材库'],
+.protope-diagram-canvas .excalidraw .App-menu_top [title='素材库'],
+.protope-diagram-canvas .excalidraw .App-menu_top [aria-label='Excalidraw 素材库'],
+.protope-diagram-canvas .excalidraw .App-menu_top [title='Excalidraw 素材库'] {
+  display: none !important;
+}
+
+.protope-diagram-canvas .excalidraw .App-menu_top .dropdown-menu-button {
+  display: none !important;
+}
+
+.protope-diagram-canvas .excalidraw .context-menu,
+.protope-diagram-canvas .excalidraw [data-testid='context-menu'] {
+  min-width: 132px;
+  padding: 4px 0;
+  background: var(--color-background) !important;
+}
+
+.protope-diagram-canvas .excalidraw .context-menu ul,
+.protope-diagram-canvas .excalidraw .context-menu ol,
+.protope-diagram-canvas .excalidraw [data-testid='context-menu'] ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.protope-diagram-canvas .excalidraw .context-menu li,
+.protope-diagram-canvas .excalidraw [data-testid='context-menu'] li {
+  margin: 0;
+  padding: 0;
+}
+
+.protope-diagram-canvas .excalidraw .Island {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
+  background: var(--color-glass);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+}
+
+.protope-diagram-canvas .excalidraw .dropdown-menu-item,
+.protope-diagram-canvas .excalidraw .context-menu-option,
+.protope-diagram-canvas .excalidraw .ToolIcon__icon,
+.protope-diagram-canvas .excalidraw button {
+  border-radius: 10px;
+}
+
+.protope-diagram-canvas .excalidraw .dropdown-menu-item,
+.protope-diagram-canvas .excalidraw .context-menu-option,
+.protope-diagram-canvas .excalidraw .context-menu li button,
+.protope-diagram-canvas .excalidraw [data-testid='context-menu'] button,
+.protope-diagram-canvas .excalidraw [role='menuitem'] {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 28px;
+  padding: 6px 8px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--color-foreground) !important;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.protope-diagram-canvas .excalidraw .dropdown-menu-item:hover,
+.protope-diagram-canvas .excalidraw .context-menu-option:hover,
+.protope-diagram-canvas .excalidraw .context-menu li button:hover,
+.protope-diagram-canvas .excalidraw .dropdown-menu-item--hovered,
+.protope-diagram-canvas .excalidraw .dropdown-menu-item--selected,
+.protope-diagram-canvas .excalidraw [data-testid='context-menu'] button:hover,
+.protope-diagram-canvas .excalidraw [role='menuitem']:hover {
+  background: var(--color-border-subtle) !important;
+  color: var(--color-foreground) !important;
+}
+
+.protope-diagram-canvas .excalidraw .context-menu-option:disabled,
+.protope-diagram-canvas .excalidraw .context-menu li button:disabled,
+.protope-diagram-canvas .excalidraw [data-testid='context-menu'] button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.protope-diagram-canvas .excalidraw .context-menu hr,
+.protope-diagram-canvas .excalidraw [data-testid='context-menu'] hr,
+.protope-diagram-canvas .excalidraw .context-menu-separator {
+  height: 1px;
+  margin: 4px 8px;
+  border: 0;
+  background: var(--color-border-subtle);
+}
+
+.protope-diagram-canvas .excalidraw .ToolIcon_type_button:hover,
+.protope-diagram-canvas .excalidraw .ToolIcon_type_button.ToolIcon--selected,
+.protope-diagram-canvas .excalidraw .ToolIcon_type_radio:hover,
+.protope-diagram-canvas .excalidraw .ToolIcon_type_radio.ToolIcon--selected {
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
+}
+
+.protope-diagram-canvas .excalidraw .ToolIcon__icon svg,
+.protope-diagram-canvas .excalidraw .dropdown-menu-item__icon svg {
+  color: currentColor;
+}
+
+.protope-diagram-canvas .excalidraw .ExcTextField {
+  display: contents !important;
+}
+
+.protope-diagram-canvas .excalidraw .ExcTextField__label {
+  display: none !important;
+}
+
+.protope-diagram-canvas .excalidraw input:not([type='range']),
+.protope-diagram-canvas .excalidraw textarea,
+.protope-diagram-canvas .excalidraw .TextInput,
+.protope-diagram-canvas .excalidraw .SearchMenu input,
+.protope-diagram-canvas .excalidraw input[placeholder='Find text on canvas...'] {
+  width: 100%;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 12px !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 8px !important;
+  outline: none !important;
+  background: var(--color-surface) !important;
+  color: var(--color-foreground) !important;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  line-height: 36px !important;
+}
+
+.protope-diagram-canvas .excalidraw .ExcTextField__input:not([type='range']) {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  line-height: normal !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  outline: none !important;
+  color: var(--color-foreground) !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+
+.protope-diagram-canvas .excalidraw input[type='range'],
+.protope-diagram-canvas .excalidraw .ExcTextField__input[type='range'] {
+  border-radius: 9999px !important;
+  padding: 0 !important;
+  line-height: normal !important;
+}
+
+.protope-diagram-canvas .excalidraw input::placeholder,
+.protope-diagram-canvas .excalidraw textarea::placeholder {
+  color: var(--color-foreground-subtle) !important;
+}
+
+.protope-diagram-canvas .excalidraw input:focus,
+.protope-diagram-canvas .excalidraw textarea:focus,
+.protope-diagram-canvas .excalidraw .ExcTextField__input:focus {
+  border-color: var(--color-accent) !important;
+  box-shadow: none !important;
+}
+
+.protope-diagram-canvas .excalidraw input:disabled,
+.protope-diagram-canvas .excalidraw textarea:disabled,
+.protope-diagram-canvas .excalidraw .ExcTextField__input:disabled {
+  opacity: 0.6;
+}
+
+.protope-diagram-canvas .excalidraw .sidebar,
+.protope-diagram-canvas .excalidraw .DefaultSidebar,
+.protope-diagram-canvas .excalidraw [class*='Sidebar'] {
+  border-left: 1px solid var(--color-border-subtle);
+  background: var(--color-glass);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+}
+
+.protope-diagram-canvas .excalidraw .sidebar button,
+.protope-diagram-canvas .excalidraw [class*='Sidebar'] button {
+  border-radius: 10px;
+}
+
+.protope-diagram-canvas .excalidraw .sidebar__header,
+.protope-diagram-canvas .excalidraw .DefaultSidebar__header,
+.protope-diagram-canvas .excalidraw [class*='Sidebar'] [class*='header'],
+.protope-diagram-canvas .excalidraw [class*='Sidebar'] [role='tablist'] {
+  display: none !important;
+}
+
+.protope-diagram-canvas .excalidraw .color-picker__button,
+.protope-diagram-canvas .excalidraw .color-picker__color,
+.protope-diagram-canvas .excalidraw [class*='color-picker'] button {
+  margin: 4px !important;
+}
+
+.protope-diagram-canvas .excalidraw .color-picker,
+.protope-diagram-canvas .excalidraw [class*='color-picker'] {
+  gap: 8px !important;
+}
+
+.protope-diagram-canvas .excalidraw .library-menu-browse-button,
+.protope-diagram-canvas .excalidraw a.library-menu-browse-button {
+  background-color: var(--color-accent) !important;
+  color: var(--color-accent-foreground, #ffffff) !important;
+}
+
+.protope-diagram-canvas .excalidraw .library-menu-browse-button:hover,
+.protope-diagram-canvas .excalidraw a.library-menu-browse-button:hover {
+  background-color: var(--color-accent-hover) !important;
+  color: var(--color-accent-foreground, #ffffff) !important;
+}
+
+.protope-diagram-canvas .excalidraw .library-menu-browse-button:active,
+.protope-diagram-canvas .excalidraw a.library-menu-browse-button:active {
+  background-color: var(--color-accent-hover) !important;
+  color: var(--color-accent-foreground, #ffffff) !important;
+}
+
+.protope-diagram-canvas .excalidraw .library-menu-browse-button * {
+  color: transparent !important;
+}
+
+.protope-diagram-canvas .excalidraw .library-menu-browse-button::after {
+  content: '素材库';
+  color: var(--color-accent-foreground, #ffffff);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.excalidraw-tooltip {
+  background: var(--color-foreground) !important;
+  color: var(--color-background) !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  font-family: inherit !important;
+  box-shadow: var(--shadow-soft) !important;
+  font-weight: 500 !important;
+}
+
+.protope-diagram-canvas .excalidraw .Toast {
+  position: fixed !important;
+  top: 48px !important;
+  right: 16px !important;
+  bottom: auto !important;
+  left: auto !important;
+  margin: 0 !important;
+  width: auto !important;
+  min-width: 280px !important;
+  max-width: 360px !important;
+  padding: 14px 18px !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--color-border) !important;
+  background: var(--color-glass) !important;
+  box-shadow: var(--shadow-panel) !important;
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  color: var(--color-foreground) !important;
+  text-align: left !important;
+  z-index: 999999 !important;
+}
+
+.protope-diagram-canvas .excalidraw .Toast .Toast__message {
+  padding: 0 !important;
+  color: var(--color-foreground) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+}
+
+.protope-diagram-canvas .excalidraw .Toast .close {
+  top: 4px !important;
+  right: 4px !important;
+  color: var(--color-foreground-muted) !important;
+}
+
+.protope-diagram-canvas .excalidraw .ElementLinkDialog__input {
+  display: block !important;
+}
+
+.protope-diagram-canvas .excalidraw .Dialog__action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px !important;
+  padding: 0 16px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--color-border) !important;
+  background: var(--color-surface-elevated) !important;
+  color: var(--color-foreground) !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.protope-diagram-canvas .excalidraw .Dialog__action-button:hover {
+  background: var(--color-border-subtle) !important;
+}
+
+.protope-diagram-canvas .excalidraw .Dialog__action-button--primary {
+  background: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
+  color: var(--color-accent-foreground) !important;
+}
+
+.protope-diagram-canvas .excalidraw .Dialog__action-button--primary:hover {
+  background: var(--color-accent-hover) !important;
+  border-color: var(--color-accent-hover) !important;
+  color: var(--color-accent-foreground) !important;
+}
+
+.protope-diagram-canvas .excalidraw .Dialog__action-button--danger {
+  background: var(--color-danger) !important;
+  border-color: var(--color-danger) !important;
+  color: var(--color-danger-foreground) !important;
+}
+
+.protope-diagram-canvas .excalidraw .Dialog__action-button--danger:hover {
+  background: var(--color-danger-hover) !important;
+  border-color: var(--color-danger-hover) !important;
+  color: var(--color-danger-foreground) !important;
+}
+
+[data-protope-mermaid-dialog='true'] {
+  --protope-mermaid-input-width: 33.333%;
+  --protope-mermaid-preview-width: 66.667%;
+}
+
+[data-protope-mermaid-dialog='true'] a {
+  color: inherit !important;
+  text-decoration: none !important;
+  pointer-events: none !important;
+}
+
+[data-protope-mermaid-description='true'] {
+  color: var(--color-foreground-muted) !important;
+  font-size: 13px !important;
+  line-height: 20px !important;
+}
+
+[data-protope-mermaid-body='true'] {
+  display: grid !important;
+  grid-template-columns: minmax(180px, var(--protope-mermaid-input-width)) minmax(0, var(--protope-mermaid-preview-width)) !important;
+  gap: 16px !important;
+  align-items: stretch !important;
+}
+
+[data-protope-mermaid-input-column='true'] {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+[data-protope-mermaid-preview-column='true'] {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+textarea[data-protope-mermaid-input='true'] {
+  width: 100% !important;
+  min-height: 320px !important;
+  height: 100% !important;
+  padding: 10px 12px !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 12px !important;
+  outline: none !important;
+  background: var(--color-surface) !important;
+  color: var(--color-foreground) !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  resize: vertical !important;
+}
+
+textarea[data-protope-mermaid-input='true']:focus {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 3px var(--color-accent-muted) !important;
+}
+
+[data-protope-mermaid-actions='true'] {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  margin-top: 16px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid var(--color-border-subtle) !important;
+}
+
+button[data-protope-mermaid-insert='true'] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 88px !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+  border: 1px solid var(--color-accent) !important;
+  border-radius: 12px !important;
+  background: var(--color-accent) !important;
+  color: var(--color-accent-foreground) !important;
+  box-shadow: var(--shadow-soft) !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease !important;
+}
+
+button[data-protope-mermaid-insert='true']:hover {
+  border-color: var(--color-accent-hover) !important;
+  background: var(--color-accent-hover) !important;
+}
+
+button[data-protope-mermaid-insert='true']:active {
+  transform: translateY(1px) !important;
+}
+
+button[data-protope-mermaid-cancel='true'] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 72px !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 12px !important;
+  background: var(--color-surface-elevated) !important;
+  color: var(--color-foreground) !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+}
+
+button[data-protope-mermaid-cancel='true']:hover {
+  background: var(--color-border-subtle) !important;
+}
+
+[data-protope-mermaid-shortcut='true'] {
+  display: none !important;
+}

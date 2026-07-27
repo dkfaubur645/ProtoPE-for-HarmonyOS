@@ -1,0 +1,10 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/Workspace",
+    "pages/Settings",
+    "pages/SettingsWindow",
+    "pages/ExpertChat",
+    "pages/HelpManual"
+  ]
+}

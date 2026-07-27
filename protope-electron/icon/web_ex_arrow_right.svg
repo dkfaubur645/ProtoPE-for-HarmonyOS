@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="256px" height="26px" viewBox="0 0 256 26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组</title>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+        <g id="画框-5" transform="translate(-1166, -732)" stroke="#000000">
+            <g id="编组" transform="translate(1167, 733.2439)">
+                <line x1="0" y1="12" x2="253.637387" y2="12" id="路径" stroke-width="1.5"></line>
+                <polyline id="路径" stroke-width="1.5" points="241.836777 24 253.836777 12 241.836777 0"></polyline>
+            </g>
+        </g>
+    </g>
+</svg>

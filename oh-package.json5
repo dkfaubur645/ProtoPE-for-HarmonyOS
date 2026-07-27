@@ -1,0 +1,13 @@
+{
+  "modelVersion": "5.1.0",
+  "name": "protope",
+  "version": "1.0.2",
+  "description": "ProtoPE - AI-driven Web prototype design tool for HarmonyOS",
+  "main": "",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hypium": "1.0.21"
+  }
+}

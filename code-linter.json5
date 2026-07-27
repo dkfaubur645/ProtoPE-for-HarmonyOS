@@ -1,0 +1,8 @@
+{
+  "files": [
+    "**/*.ets"
+  ],
+  "rules": {
+    "@compatibility/api-compatibility-check": "warn"
+  }
+}

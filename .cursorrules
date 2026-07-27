@@ -1,0 +1,363 @@
+# ProtoPE HarmonyOS 开发规则
+
+> 基于 [HarmonyOS API 参考 - 开发说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/development-intro-api)
+> 目标 API 版本：**HarmonyOS 6.1.1 (API 24)**
+> 产品规格见 `PROTOPE_PRODUCT_SPEC.md`
+> 你需要根据每次开发的功能，将功能用到的共性技术和规则整理到.cursorrules文件中，并更新到.cursorrules文件中。
+> 你的每一次功能实现都要更新根目录的更新日志.md文件，将更新内容写入到更新日志.md文件中。
+> UI均使用harmonyOS原生自带的UI组件；
+> 不能使用emoji作为icon，可以使用harmonyOS原生自带的icon（`sys.media.ohos_ic_public_*`、`sys.symbol.*`）；统一通过 `components/IconButton.ets` 封装，交互态背景 `#0D000000`；
+> 设置入口使用 `SettingsIconButton` 打开 `SettingsDialog`（系统默认弹窗），设置主体为 `SettingsContent`；
+---
+
+## 1. 项目 SDK 版本配置
+
+本工程统一使用 **HarmonyOS 6.1.1 (API 24)** 进行开发与编译。
+
+在根目录 `build-profile.json5` 中配置：
+
+```json5
+{
+  "app": {
+    "products": [
+      {
+        "name": "default",
+        "compatibleSdkVersion": "6.1.1(24)",
+        "targetSdkVersion": "6.1.1(24)",
+        "compileSdkVersion": "6.1.1(24)",
+        "runtimeOS": "HarmonyOS"
+      }
+    ]
+  }
+}
+```
+
+版本约束（必须满足）：
+
+```
+compatibleSdkVersion ≤ targetSdkVersion ≤ compileSdkVersion
+```
+
+- **compatibleSdkVersion**：应用可安装的最低系统 API 版本
+- **targetSdkVersion**：应用适配的目标 API 版本
+- **compileSdkVersion**：编译时使用的 SDK 版本，须与 DevEco Studio 6.1.1 内置 SDK 一致
+
+模块级 `entry/build-profile.json5` 使用 Stage 模型：
+
+```json5
+{
+  "apiType": "stageMode"
+}
+```
+
+开发工具：**DevEco Studio 6.1.1**，配套 HarmonyOS SDK API 24。
+
+---
+
+## 2. API 版本标记规则
+
+查阅或调用 API 时，须理解文档中的版本标记方式：
+
+1. **新增模块/组件/接口**：在章节开头说明，例如「本模块首批接口从 API version 12 开始支持」
+2. **已有接口的新增特性**：在特性后标注上角标，例如 `uid8+` 表示从 API Version 8 起支持属性 `uid`
+3. **废弃接口**：标注 `deprecated` 上标及废弃起始版本；优先迁移到文档推荐的替代接口
+
+调用 API 前，必须确认当前工程 `compatibleSdkVersion` 与接口起始版本兼容。若使用高于 `compatibleSdkVersion` 的 API，须做兼容处理（见第 11 节）。
+
+---
+
+## 3. 模块导入规范（@kit 优先）
+
+API 12 起官方推行 Kit 化模块管理。本工程（API 24）**必须使用 `@kit` 路径导入**，禁止使用已废弃的 `@ohos` 写法。
+
+```typescript
+// ✅ 正确（API 24）
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { deviceInfo } from '@kit.BasicServicesKit';
+import { router } from '@kit.ArkUI';
+import { http } from '@kit.NetworkKit';
+import { fileIo as fs } from '@kit.CoreFileKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// ❌ 错误（已废弃，API 24 不应使用）
+import hilog from '@ohos.hilog';
+import router from '@ohos.router';
+```
+
+导入规则：
+
+- 使用具名导入 `import { xxx } from '@kit.XxxKit'`，**禁止** `import *`（会导致 HAP 包体积过大）
+- 以 API 参考文档中「导入模块」章节的语句为准，勿凭记忆拼写模块路径
+- 自动导包（Alt+Enter）可能失效，部分 Kit 需手动输入完整导入路径
+- 使用 ECMAScript Module 语法，**禁止** CommonJS 的 `require`
+
+---
+
+## 4. 系统能力（SysCap）规则
+
+系统能力（SystemCapability，简称 SysCap）指操作系统中相对独立的特性。不同设备支持不同的系统能力集。
+
+- 每个接口描述中会注明系统能力，例如：`系统能力：SystemCapability.xxx.xxx`
+- 调用前使用 `canIUse('SystemCapability.xxx.xxx')` 判断当前设备是否支持
+- 相同系统能力在不同设备上可能存在能力差异，须做多设备适配
+- 查阅 [系统能力 SystemCapability 列表](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/syscap) 确认目标设备支持情况
+
+---
+
+## 5. 应用模型规则
+
+本工程使用 **Stage 模型**（`apiType: "stageMode"`），不使用 FA 模型。
+
+- 若某模块接口仅支持一种模型，文档会在章节开头说明：「本模块接口仅可在 FA 模型 / Stage 模型下使用」
+- 若某接口仅支持一种模型，会在接口描述中单独说明
+- 两种模型均支持时，文档不做特殊说明
+
+编写代码时默认所有 UI 与 Ability 逻辑基于 Stage 模型（UIAbility + WindowStage）。
+
+---
+
+## 6. 权限规则
+
+默认情况下，应用只能访问有限的系统资源。访问额外系统或其他应用数据时，须申请对应权限。
+
+- 需要权限的接口会在描述中注明：`需要权限：ohos.permission.xxxx`
+- 不需要权限的接口不做特殊说明
+- 在 `module.json5` 中声明 `requestPermissions`，运行时按需动态申请
+- 权限命名使用 `ohos.permission.*` 前缀
+
+---
+
+## 7. 服务卡片规则
+
+服务卡片将应用/元服务的重要信息前置展示。
+
+- 支持在 ArkTS 卡片 UI 中使用的接口会标注：「从 API version X 开始，该接口支持在 ArkTS 卡片 UI 界面中使用」
+- 不支持卡片的接口不做特殊说明
+- ProtoPE 为全功能应用，默认不在卡片场景调用受限接口
+
+---
+
+## 8. 错误码处理规则
+
+ArkTS API 错误分同步与异步两类，须分别处理：
+
+### 同步接口
+错误通过异常抛出，使用 `try-catch` 捕获：
+
+```typescript
+try {
+  const result = someSyncApi();
+} catch (error) {
+  const err = error as BusinessError;
+  hilog.error(0x0000, 'ProtoPE', 'sync error: %{public}d', err.code);
+}
+```
+
+### 异步接口（await/async）
+使用 `try-catch` 处理异常和 rejection：
+
+```typescript
+try {
+  const result = await someAsyncApi();
+} catch (error) {
+  const err = error as BusinessError;
+  // 处理错误
+}
+```
+
+### 异步接口（Promise）
+- 同步抛出的异常（通常为 401）用 `try-catch` 处理
+- rejection 用 `.catch()` 或 `then` 的 `onrejected` 处理
+
+### callback 形式（不推荐）
+- 同步异常用 `try-catch`
+- 回调参数中的 `BusinessError` 对象须单独处理
+
+---
+
+## 9. 系统接口（System API）规则
+
+部分接口仅供 OEM 厂商使用的 system api，普通应用无法调用。
+
+- 整个模块均为系统接口时，文档开头注明：「该模块接口为系统接口」
+- 单个系统接口在描述中注明：「此接口为系统接口」
+- 普通应用类型为 `hos_normal_app`（工程默认）
+- DevEco 随附的 public-SDK **不包含**系统接口
+
+**本工程禁止使用 system api。** 不得将 SDK 替换为 full-SDK，不得修改 `app-feature` 为 `hos_system_app`。
+
+---
+
+## 10. 废弃接口规则
+
+- 废弃接口标注 `deprecated`，表示不再推荐使用
+- 废弃接口会注明废弃起始版本，未来可能被移除
+- 有替代接口时，须查阅新接口文档并完成迁移
+- 无替代接口时，参考 changelog 调整实现方式
+- 新增代码不得调用已废弃接口
+
+---
+
+## 11. API 兼容性检查规则
+
+启用 Code Linter 兼容性规则（`code-linter.json5`）：
+
+```json5
+{
+  "rules": {
+    "@compatibility/api-compatibility-check": "warn"
+  }
+}
+```
+
+当调用的 API 版本高于 `compatibleSdkVersion` 时，须添加保护措施，任选其一：
+
+```typescript
+// 方式一：SDK 版本判断
+import { deviceInfo } from '@kit.BasicServicesKit';
+if (deviceInfo.sdkApiVersion >= 24) {
+  // 调用 API 24 接口
+}
+
+// 方式二：接口存在性判空
+if (someApi.someMethod !== undefined) {
+  someApi.someMethod();
+}
+
+// 方式三：try-catch
+try {
+  someApi.someMethod();
+} catch (error) {
+  // 降级处理
+}
+```
+
+**禁止**在不做版本保护的情况下直接调用高版本 API。
+
+---
+
+## 12. ArkTS 编码规范
+
+- 使用 ArkTS 静态类型，**禁止** `any` 类型
+- 函数返回值须显式声明类型（`arkts-no-implicit-return-types`）
+- 使用声明式 UI（ArkUI）与 `@Component` / `@Entry` 装饰器
+- 状态管理使用 `@State`、`@Prop`、`@Link`、`@Observed` 等官方机制
+- 并发任务使用 TaskPool / Worker，避免阻塞 UI 线程
+- 优先使用 `import()` 动态导入实现按需加载，减小首屏包体积
+
+---
+
+## 13. 本工程架构约定
+
+ProtoPE HarmonyOS 原生版须复现 `PROTOPE_PRODUCT_SPEC.md` 中的业务语义与数据格式。
+
+### 技术栈映射
+
+| 能力 | API 24 方案 |
+|------|------------|
+| 应用框架 | UIAbility + WindowStage（Stage 模型） |
+| UI | ArkUI 声明式组件 |
+| 文件系统 | `@kit.CoreFileKit`（fileIo） |
+| 网络 / SSE | `@kit.NetworkKit`（http 分块读取） |
+| 本地存储 | `@kit.ArkData`（Preferences） |
+| Web 预览 | ArkUI `Web` 组件 + `javaScriptProxy` |
+| 压缩打包 | `@kit.BasicServicesKit` / zlib |
+| API Key 存储 | HUKS 加密存储，禁止明文日志 |
+
+### 目录结构
+
+```
+entry/src/main/ets/
+├── pages/          # 页面（Index, Workspace, Settings 等）
+├── viewmodel/      # 状态与编排
+├── service/        # 业务服务层
+└── common/shared/  # 从 src/shared 移植的纯逻辑
+```
+
+### 业务硬约束
+
+1. AI 仅生成 HTML/CSS/原生 JS，禁止 React/Vue/Angular
+2. 预览模式（`.protopep`）须硬锁写操作
+3. API Key 禁止明文存储与日志输出
+4. Web 预览组件启用受限 JavaScript，禁止任意 URL 导航
+5. 文件访问限制在应用沙箱与用户授权目录
+
+---
+
+## 14. 资源命名规范
+
+- 权限：`ohos.permission.*`
+- 自定义资源：使用 `ohos_` 前缀，语义化命名
+- 资源引用：`$r('app.string.xxx')` / `$r('app.media.xxx')`
+- 禁止使用 `@ohos._*` 开头的非公开私有 API
+
+---
+
+## 15. Phase 0–7 工程约定（已实现）
+
+- **bundleName：** `com.protope.app`
+- **应用版本：** `1.0.3`（`AppScope/app.json5` versionName）
+- **入口：** `EntryAbility` → `pages/Index`（双栏启动页：左菜单 + 右内容，默认「新建项目」）；「最近项目」列表项左滑删除仅移除 Preferences 记录（`ProjectService.removeRecentProject`），不删磁盘文件；已注册路由：`Index`、`Workspace`、`Settings`
+- **全局状态：** `viewmodel/AppState.ets`（`currentProject`、`exportMode`）
+- **文件树：** `viewmodel/FileTreeViewModel.ets` + `components/FileTree.ets`；`FileWatchService` 只负责监听变更，`FileTreeViewModel.setAutoRefreshEnabled` 必须由 `ChatViewModel.uiState.isStreaming` 驱动，AI 输出期才允许监听回调自动重载文件树，非输出期禁止持续自动刷新
+- **预览子系统（Phase 4）：** 默认无 HTML 时 `PreviewPanel` 显示 ArkUI 原生欢迎态（`PreviewWelcomeLottie` 循环播放 `rawfile/window_lottie_load.json`，展示 `PREVIEW_WELCOME_LOTTIE_SIZE=128` vp（512×512 的 25%），不挂载 WebView）；仅 `PreviewViewModel.canLoadCurrentPage()` 为真时挂载 Web 并 `loadData` 内联 HTML；`PreviewViewModel.start()` 默认 `pagePath=''`，历史项目通过 `openInitialPageIfExists()` 自动打开 `index.html`；`PreviewViewModel.onUiChanged` + Workspace `previewRefreshKey` 驱动刷新；Web `onAppear` 兜底触发加载；有 `setOverride` 时同样走 `loadData`；`getPageFilePath` 剥离 query/hash；预览构建/加载错误必须显示在面板内，禁止静默白屏；空白项目不再预置默认欢迎 `index.html`
+- **项目包（Phase 5/10）：** `PackageService` + `model/PackageTypes.ets` + `model/TemplateTypes.ets`；`zlib.compressFile` / `decompressFile`；`FileService.copyToUri` 校验非 0 KB；结构 `manifest.json` + `prototype/` + `meta/`；首页 `DocumentPicker` 打开 `.protope`/`.protopep`/`.protopet`；工作区「保存」→ `.protope`，`DocumentViewPicker.save.fileSuffixChoices` 必须传纯后缀，已有 `documentPath` 缺后缀时重新选择保存位置；「导出」下拉 → `.protopep`/`.protopet`/HTML ZIP
+- **预览模式锁定（spec §10.1）：** `exportMode=preview` 时仅「预览」Tab；`common/shared/projectPermissions.ets`；Chat/文件树/需求/保存/导出硬锁
+- **设置与 AI 配置（Phase 6/7）：** `AIConfigStore` 全局缓存；`PreferencesService`（`@kit.ArkData` Preferences）；`SecureStorageService`（HUKS）；`SettingsViewModel`
+- **AI 对话（Phase 7）：** `ChatViewModel` 流式编排（`stepRevision`、写盘前步骤 UI 更新）；复杂多页/课件/期望页数≥3 时走 `GenerationOrchestratorService`（Planner→Designer→Builder 双批并行→Reviewer 缺页/CSS 并行补全→Assembler），否则保留单次流式生成；编排 UI 经 `OrchestratorStepEvent` phase 路由，每阶段仅一个步骤气泡（规划/样式/页面/脚本/审查/组装），`pages` 气泡 detail 动态展示 `正在生成 N/M` 与已完成列表；`beginOrchestratorTurn` 在消息末尾新建助手锚点，禁止复用 `clarify-confirm`/`plan-confirm` 作锚点；`finalizeOrchestratorSteps` 清理残留 running；`ChatPanel` = `ChatMessageList` + `ChatInputArea` + `ChatStreamingText`；用户/模型普通气泡内边距统一不小于 16vp，文本禁止强制 `width('100%')` 后再 `clip(true)` 裁剪，须用 `constraintSize({ maxWidth: '100%' })` + wordBreak 保证右侧留白；`ChatMessageList` 步骤气泡必须传入 `detailVisible` + `onToggleDetail`，由 `ChatViewModel.toggleStepDetailExpanded()` 切换并递增 `stepRevision`，`ForEach` 键须含 `detailVisible`；多页 prompt + `fileContextPrompt`；`CodeParser` 结束后再解析；页面生成需求默认必须由模型根据用户需求输出定制化共享 `styles.css` 与 `script.js`（主题风格/布局/组件状态/操作项交互），所有 HTML 外链共享样式与脚本，禁止内联 CSS/JS，禁止空 CSS/空 JS 或仅默认壳；`common/shared/generation/assetQuality.ets` 判定 CSS/JS 是否匹配 HTML 结构（PPT 需含 `.slide/.presentation` 等），并提供 `collectPrototypeQualityIssues()` 汇总页面覆盖/样式/交互/课件导航核查；生成 HTML 后、写盘前必须插入「反思核查」步骤（`stepReviewId`），实时 `patchStep` 展示检查状态，失败时先 `retryMissingAssets()` 再 `buildQualityFixRetryPrompt()` 质量修复重试，仍不完善时由 `FileGenerationEngine` 结构感知兜底并在气泡说明；质量核查读取共享样式必须使用 `findSharedStylesheetContent()`，兼容模型输出的 `style.css`、`styles.css` 或子目录 CSS；写盘前必须通过 `normalizeSharedAssetPaths()` 将任意 CSS 归并为根目录 `styles.css`、任意 JS 归并为 `script.js`，状态气泡与文件树只展示规范路径；生成原型的 `<file>` 内容禁止包含 Markdown 代码围栏，`CodeParser` / `FileGenerationEngine` / `PreviewService` 均需兜底清理 ` ```html `；生成原型的脚本必须幂等初始化，禁止无限闪烁动画与周期性重置当前页；`FileGenerationEngine` 写盘前需抽取 HTML 内联 `<style>`/`<script>` 到共享文件，并强制移除旧的 `styles.css`/`style.css`/`script.js` 外链与 `data-protope-interaction-runtime` 内联脚本后重新注入规范相对路径；任意模型输出的 `.css` 均需归并到根目录 `styles.css`，写盘引擎自动补齐的 `styles.css` / `script.js` 必须强制覆盖写入，不受 skip/rename 冲突策略影响；只要写入 HTML，即使模型漏给 CSS/JS 或仅给默认 reset，也必须按 HTML 结构自动补齐定制 `styles.css` 与 `script.js`（PPT 感知兜底含翻页脚本）并为 HTML 增加外链；写盘完成后 `ChatViewModel` 优先打开 `index.html` 并仅通过 `openGeneratedPage` 请求 WebView 加载一次，禁止额外 `setTimeout` 强制刷新；写入状态气泡必须基于实际 `writtenPaths` 补充展示引擎自动创建的 CSS/JS 文件；若用户明确要求生成原型但模型未返回可解析 `<files>`，`ChatViewModel` 必须触发一次格式重试；若模型输出 HTML 但漏给或非定制的 `styles.css` / `script.js`，`ChatViewModel` 必须先触发一次缺失资源重试；缺失资源重试结果必须与原 HTML 合并后写盘；重试后仍非定制时不阻断 HTML 写入，由 `FileGenerationEngine` 按结构感知兜底补齐并在写入气泡展示实际写入文件；PPT/slide HTML 禁止再注入内联 `ensureHtmlPrototypeInteractions` 脚本；生成写盘后 `PreviewViewModel.openGeneratedPage` 必须清空 preview overrides，确保预览读取磁盘最新首页；`Workspace` 不得直接把 `PreviewViewModel.uiState` 可变对象作为 `@State`，必须使用本地快照并通过 `setTimeout(0)` 延迟同步，避免 render 阶段修改 `previewState`；流式结束后禁止调用会重新 patch 生成步骤为 running 的 `flushStreamUiBump`；`refreshGenerationSteps` 仅允许在 `uiState.isStreaming=true` 时更新 running 步骤，且不得覆盖 completed/failed 状态
+- **文件树显示名：** `htmlPageNaming` + `FileTreeNode.displayName`；HTML 读 `<title>` 中文名；css/js/html 隐藏后缀；资源管理器 UI 通过 `fileRules.shouldHideInFileTree` 隐藏根目录及子目录 `styles.css`/`style.css`/`script.js`（磁盘仍保留）；`.protope/pages-manifest.json` 为页面顺序权威来源，树节点按 manifest `order` 排序并显示 `N-标题` 前缀（`formatNumberedDisplayName`）
+- **预览多页/单页容器跳转：** `resolveHtmlAssetPath` 相对当前页解析 CSS/JS，`joinPath` 必须保留绝对路径前导 `/`，禁止把 `{projectRoot}/{projectRoot}/index.html` 这类重复根路径传给 FileService；`PreviewService.injectPreviewHead` 注入稳定 `<base href="file://{projectRoot}/">` 并移除冲突 `<base>`；`previewRuntime` 在 capture 阶段拦截 `<a href="*.html">`/`data-href` 并调用 `protopeNative.navigate`，相对路径按当前页解析；`PreviewViewModel.navigateTo` 防抖排队且仅 `bumpContentRevision`；`PreviewPanel` 对 `loadData` 220ms 防抖串行、`onPageEnd` 后注入配置；`PreviewUiState.contentRevision` 仅表示内容变更，`loadRequestRevision` 才表示需要 WebView 执行 `loadData`，非 AI 输出期的磁盘变更不得递增 `loadRequestRevision`；hash-only 导航走 `history.replaceState` 不重载 WebView，阻止 `location.reload()`；课件/PPT 必须多 HTML 分页，翻页用真实 href；目标页不存在时预览区显示错误而非回退欢迎页；`PreviewService` 的预览脚本注入在 `</body>` 前，确保页面自身 `script.js` 先绑定；`PreviewService` 内联 CSS/JS 时必须支持资源 URL 的 query/hash 与大小写；`PreviewPanel.onLoadIntercept` 只拦截内部 `file://.../*.html` 导航；保留 query/hash 导航；`previewInteraction` 仅在有高亮/标记时注册 scroll 重排
+- **AI 提示词：** `common/shared/ai/prompts.ets` 对齐 protope-electron；`coursewareIntent.ets` 识别 PPT/课件/演示文稿并强制多 HTML 分页、大字号全屏铺满（禁止 deck-container 等二层缩窄容器）、页脚目录/首页/上一页/下一页真实链接；`assetQuality.isAdequatePrototypeCss` 校验 CSS 覆盖 HTML class；`chartFormatSpec.ets`；生成原型图标不强制 Feather Icons，按用户需求/模型风格选择纯文本可实现方案（内联 SVG、CSS 图形、线性图标等），禁止 emoji 代替正式图标与引用不存在二进制资源
+- **配置同步：** `AppConfigNotifier` + `AIConfigStore.reload()`；`PreferencesService.readJson` 用 `store.has` 区分默认值；`SecureStorageService` 软件加密后端；API 输入框禁止自动清空、重启后回填
+- **模板库：** `TemplateLibraryNotifier` 驱动 Index 实时刷新；启动页模板卡片展示名称 + 文件数
+- **专家沟通（M09）：** `pages/ExpertChat`；会话侧栏容器圆角/留白对齐工作区资源管理器（`WORKSPACE_OUTER_PADDING`/`WORKSPACE_PANEL_GAP`/`WORKSPACE_PANEL_RADIUS`），「会话」标题样式同「资源管理器」；顶栏无标题、无底部分割线；联网搜索开关在 `ExpertChatInputArea` 输入框内、发送按钮左侧；…；流式 `ExpertStreamingText`（结束后再 `ExpertMarkdownView`）；`scheduleStreamUiBump` 递增 `streamRevision` 但不递增 `revision`（避免输入区闪烁）；`ExpertChatPanel` 向 `ExpertChatMessageList` 传入 `refreshKey`/`streamRevision`/`streamTailLength`；`ForEach` 键须含 `message.id + streamTailLength + refreshKey + streamRevision + stepInfo.detailVisible`；`ExpertChatMessageList` + `ExpertChatInputArea` 隔离重绘；用户/专家普通文本气泡内边距对齐 AI 对话气泡（横向 16vp、纵向 9vp），文本使用 `constraintSize({ maxWidth: '100%' })` 保持右侧留白，禁止普通文本气泡用 `clip(true)` 裁剪；步骤气泡 `BREAK_ALL`，`ExpertChatViewModel.toggleStepDetailExpanded()` 切换详情并 `bumpRevision()`
+- **工作区 → 专家：** 顶栏 `ellipsis_bubble` + `WorkspaceNavigationService` 会话保持；`ChatUiState.inputDraft` 保留输入草稿
+- **模板库（Phase 12 / M11）：** `TemplateLibraryService`；设置「模板」Tab；启动页右侧「基于模板创建」卡片；`AppState.templateStyleSummary` → AI prompt
+- **PlanConfirm / ClarifyConfirm（Phase 12）：** `planConfirmation.ets` + `ChatPlanConfirmBubble` 负责复杂请求两轮生成；`clarification.ets` + `ChatClarifyConfirmBubble` 负责需求不明确时输出结构化 `<clarifications>`，逐题选择推荐/自定义方案，确认后通过 `buildClarifiedGenerationInstruction` 一次性完整生成；`ContextMemoryService` 跳过 `plan-confirm` / `clarify-confirm` 气泡，避免结构化确认卡片污染普通上下文；追问卡片不得在消息流内渲染源码，必须由 `ChatPanel` 作为底部浮层覆盖输入区，宽度与 AI 侧栏一致、无取消按钮、弱阴影，未回答前禁用输入发送；普通文本追问需兜底转为 `clarify-confirm` 卡片；追问浮层必须保持 `HitTestMode.Default`，禁止使用会挡住子控件的 `HitTestMode.Block`；`ChatClarifyConfirmBubble` 使用本地 `@State` 维护当前题、已选项与自定义输入；推荐项仅显示“推荐”标签，禁止默认选中任何选项，确认前必须由用户显式选择每一道追问；追问卡片不再提供底部上一个/下一个/继续生成按钮，点击普通选项后自动进入下一问，最后一问选择普通选项后直接确认并以用户气泡发送选择摘要给模型；选项选择与自动切题必须通过 `selectClarifyOptionAndSwitch` 单次更新 `selectedOptionId + clarifyCurrentIndex`，禁止一次点击拆成选择和切题两次刷新；追问当前题渲染必须由 `ChatPanel` 传入的 primitive `currentIndex` 驱动，禁止依赖 `@Prop message.clarifyCurrentIndex` 或本地 `@State` 作为显示来源；追问状态变更后必须替换 `uiState.messages` 数组引用以触发父级刷新；追问浮层组件 key 必须包含 `message.id + clarifyCurrentIndex + refreshKey`，确保切题时强制重建当前题内容；选择自定义项时停留当前题并展示输入框，输入完成后点击输入框内右箭头提交，自定义若非最后一题则通过 `updateClarifyCustomAnswerAndSwitch` 单次更新答案和题号、若为最后一题则确认发送；顶部 1/2/3/4 题号标签保留为回退/切换入口
+- **帮助手册（Phase 12 / M13）：** `pages/HelpManual` + 搜索
+- **快捷键（Phase 12 / M14）：** `ShortcutService` + Preferences
+- **预览画布概览：** 已移除 HarmonyOS 版概览模式（原 `PreviewMode.canvas`）
+- **主题色：** `app.color.accent` 为 `#000000`（纯黑）
+- **主题：** `ThemeService` 应用 `UserPreferences.theme`（light/dark/system）
+- **TaskPool 打包：** `PackageTaskPool` 压缩/解压
+- **Workspace 创建 Tab：** 编辑模式默认 `activeTab=create`；**单一 PreviewPanel** 贯穿创建/需求/预览 Tab；次级栏左侧折叠资源管理器 + 项目名、右侧胶囊 Tab + AI 面板折叠；顶栏仅返回 + 拖拽区 + 保存/导出/设置图标（28 vp，与系统三键对齐）；面板间隙 `HorizontalResizeHandle`（`WORKSPACE_RESIZE_HIT_WIDTH=12`）拖拽调整资源管理器与右侧面板宽度
+- **预览顶栏操作：** `PreviewToolbar` 含 `share.svg`（默认浏览器打开）与 `arrow_clockwise`（刷新）；按钮启用必须基于传入的 `previewState.projectRoot/pagePath` 快照判断，避免 ViewModel 与 ArkUI 快照不同步导致误禁用；手动刷新调用 `PreviewViewModel.refreshPreview()` 增加 `loadRequestRevision`，是非 AI 输出期重新加载 WebView 的唯一入口
+- **IconButton 尺寸：** `WINDOW_DECOR_BUTTON_SIZE=28` / `WINDOW_DECOR_ICON_SIZE=16`（与 `WindowChromeService.setDecorButtonStyle` 一致）；Stack 布局替代 Button 以垂直对齐系统三键
+- **工作区面板：** `WORKSPACE_PANEL_RADIUS=12`、`WORKSPACE_PANEL_GAP=8`；预览顶栏 `PreviewToolbar` 与 `PreviewPanel` 融合为一张白色圆角卡片（`fusedLayout`）；内层 Web 区 `#F8F8F8` 圆角；需求工具栏胶囊带两字文案
+- **设置关于页：** 联系方式表下方链至 `rawfile` 隐私政策/用户协议 Markdown 二级页（`LegalDocumentService` + `ExpertMarkdownView`）
+- **AI 对话免责：** 工作区 `ChatPanel` 输入框上方 `ChatAiDisclaimerBar`（可关闭，写入 `UserPreferences.chatAiDisclaimerDismissed`）；专家对话输入框下方固定居中免责声明
+- **设置子窗口（2in1）：** `SettingsWindowService`；尺寸为主窗口 **50% × 60%**（最小 480×360 vp），居中；窗口背景 `#F8F8F8`；左侧栏 `#F8F8F8`、选中菜单项白底；右侧内容区白卡片淡阴影；`SettingsWindow` 顶栏关闭按钮；专家配置两级 UI（列表 → 新增/编辑表单，保存返回列表）
+- **设置通用 Tab：** 快捷键列表（`getShortcutActionLabel` 中文功能名）；「保存快捷键」→ `ShortcutService.save`
+- **设置模型 Tab：** 两级 UI（`ModelListPanel` / `ModelEditorPanel`）；`ModelConfigService` + `model-config-v3` 多模型；每模型 `model_api_key_{id}` 槽位；`AIConfigStore.resolveActive()` 供聊天/专家使用
+- **设置专家/模板/联网搜索 Tab：** 各 Tab 独立保存（`ExpertConfigService` / `TemplateLibraryService` / `WebSearchConfigService`）
+- **文件树 HTML 图标：** `worldclock.svg`（16 vp，`getFileKindIconResource('html')`）
+- **侧栏动画：** 资源管理器 / AI 对话区使用 `Animated*Region` + `width/opacity` + `SIDEBAR_ANIMATION`（260ms）；工作区首帧 `panelLayoutAnimated=false` 禁用宽度动画，避免进入时预览区跳变；创建 Tab 下始终挂载右侧面板容器
+- **启动图标：** `AppScope` + `entry` → `media/foreground.png` + `background.png` + `layered_image.json`；`app.json5` / `module.json5` 引用 `$media:layered_image`
+- **预览高亮去重：** `previewInteraction.ets` 同 `requestId+selector+name` 跳过重绘；`PreviewViewModel.setHighlightPayload` / `RequirementViewModel.notifyUi(false)` 避免选中项重复 bump
+- **需求管理（Phase 9 / M07）：** `RequirementService` + `RequirementViewModel` + `RequirementsPanel`（列表|创建|详情三态、`backToList`/`isNewDraft`）；列表项左滑删除（样式对齐专家对话侧栏，预览只读禁用）；`deleteItem(id)` 持久化并清理选中态；`.protope/需求明细.json` + `requirements-attachments/`；`previewInteraction.ets` 元素选取/高亮/标记；工作区 Tab 创建|需求|预览
+- **无代码编辑器：** 原型由 AI 对话生成/修改，不提供手动代码编辑 UI；`prepareProjectSwitch` 仅拦截 AI 流式生成中切换
+- **未保存退出守卫：** `WorkspaceExitGuardService`；未保存条件：`documentPath` 为空 / 预览 override / 需求 dirty；返回与 `windowWillClose` 弹出保存确认
+- **文件关联打开：** `rawfile/arkdata/utd/utd.json5` 注册 `com.protope.app.protope`/`.protopep`/`.protopet` 自定义 UTD；`module.json5` skills 用 `utd`+`type`+`linkFeature:FileOpen`（非仅 pathRegex）；`.protope`/`.protopep`/`.protopet` 为 ZIP 时另声明 `application/zip`/`general.zip-archive`+`pathRegex` 兜底；`LaunchIntentService` + `EntryAbility.onCreate/onNewWant` 处理外部打开；修改后需重装应用
+- **2in1 窗口三键：** `WindowChromeService` 隐藏系统标题栏、保留系统绘制三键；进入工作区须先 `maximizeMainWindow()`（`EXIT_IMMERSIVE`）再路由至 `Workspace`，`Workspace.aboutToAppear` 兜底再次最大化；返回启动页 `recover()`；`windowWillClose` 拦截关闭并走 `WorkspaceExitGuardService`；`TitleButtonReserve` 通过 `getTitleButtonRect` / `windowTitleButtonRectChange` 为导航栏预留右侧避让区
+- **预览运行时：** `common/shared/preview/previewRuntime.ets`（CSP meta、capture 阶段多页 `.html` 点击拦截、hash 不重载、localStorage 沙箱、阻止 `location.reload()`）
+- **文件规则：** `common/shared/fileRules.ets`（白名单 + 忽略名单，对齐 spec §9.7）
+- **项目服务：** `service/ProjectService.ets`；工作区 `{filesDir}/workspaces/{uuid}/`
+- **FileService 初始化：** `EntryAbility.onCreate` 中 `FileService.init(this.context)`
+- **文件树刷新约束：** CRUD 后禁止手动 `setTree` 循环，仅由 `FileWatchService` 触发 `reloadTreeFromDisk`
+- **路由/Toast：** 使用 `getUIContext().getRouter()` / `getPromptAction()`（API 18+ 替代 deprecated 全局 API）
+- **ArkTS throw：** 仅 `throw new Error(...)`，禁止 `throw error`（`arkts-limited-throw`）
+- **URI 路径：** `new fileUri.FileUri(uri).path`，无 `getPathFromUri`
+- **权限：** 仅 `INTERNET`（`module.json5`）；外部文件打开/保存/导出均经 `DocumentViewPicker`，不申请 `READ_MEDIA`/`WRITE_MEDIA` 及公共目录权限；AGC 隐私声明须与包内一致
+- **开源前清理：** `build-profile.json5` 禁止提交真实 `material` 证书路径、`keyPassword`、`storePassword`；`.hvigor/`、签名材料（`.p12/.p7b/.cer/.pem/.key`）、`.env*`、本地安装包产物（如 `protope-electron/**/*.dmg`、`*.exe`）必须加入 `.gitignore` 或从 Git 跟踪中移除；发布到 GitHub 前需扫描仓库与历史中的本机绝对路径和敏感配置
+- **占位页面**（未注册路由）：`HelpManual.ets`
+- **AppState 静态初始化：** 版本常量须定义在模块顶层
+
+---
+
+## 16. 参考文档
+
+- [API 参考 - 开发说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/development-intro-api)
+- [HarmonyOS 6.1.1(24) 版本说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/os-new-feature-611)
+- [DevEco Studio 6.1.1 版本说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/ide-overview-releasenote-611)
+- [API 兼容性检查规则](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-api-compatibility-check)
+- [系统能力 SystemCapability 使用指南](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/syscap)

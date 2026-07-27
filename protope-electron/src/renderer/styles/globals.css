@@ -1,0 +1,71 @@
+@import './themes.css';
+@import './chat-hljs.css';
+@import './chat-diagram.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    @apply h-full w-full overflow-hidden;
+  }
+
+  body {
+    @apply bg-surface text-foreground font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    background: var(--color-accent-muted);
+    color: var(--color-accent);
+  }
+
+  .chat-user-bubble ::selection {
+    background: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+  }
+
+  [data-theme='dark'] .chat-user-bubble ::selection {
+    background: rgba(0, 0, 0, 0.14);
+    color: #000000;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--color-glass);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  }
+
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  .panel-header {
+    @apply flex items-center shrink-0 px-3 h-9 border-b border-border-subtle;
+  }
+
+  .chat-markdown .katex {
+    font-size: 1em;
+  }
+
+  .chat-markdown .katex-display {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .chat-markdown td .katex,
+  .chat-markdown th .katex {
+    white-space: normal;
+  }
+}

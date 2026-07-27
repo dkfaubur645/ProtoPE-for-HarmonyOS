@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>dark_proto_start</title>
+    <g id="dark_proto_start" stroke="none" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+        <g id="编组" transform="translate(1.3333, 1.3333)" stroke="#FFFFFF">
+            <path d="M6.66666667,13.3333333 C10.3485667,13.3333333 13.3333333,10.3485667 13.3333333,6.66666667 C13.3333333,6.66666667 9.83333333,7.66666667 7.66666667,5.33333333 C5.5,3 6.66666667,0 6.66666667,0 C2.98476667,0 0,2.98476667 0,6.66666667 C0,10.3485667 2.98476667,13.3333333 6.66666667,13.3333333 Z" id="路径" stroke-width="1.5"></path>
+            <line x1="13.3333333" y1="6.66666667" x2="6.66666667" y2="0" id="路径" stroke-width="1.5" opacity="0.5"></line>
+        </g>
+    </g>
+</svg>

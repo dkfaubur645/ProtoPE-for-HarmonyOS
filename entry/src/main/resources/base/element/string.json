@@ -1,0 +1,1020 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "ProtoPE entry module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "ProtoPE main entry"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "ProtoPE"
+    },
+    {
+      "name": "permission_internet_reason",
+      "value": "用于连接大模型 API 与联网搜索服务"
+    },
+    {
+      "name": "index_title",
+      "value": "ProtoPE"
+    },
+    {
+      "name": "index_subtitle",
+      "value": "原型、课件、汇报等均可由ProtoPE即刻生成"
+    },
+    {
+      "name": "index_menu_create",
+      "value": "新建项目"
+    },
+    {
+      "name": "index_menu_open",
+      "value": "打开项目"
+    },
+    {
+      "name": "index_menu_recent",
+      "value": "最近的文件"
+    },
+    {
+      "name": "index_menu_expert",
+      "value": "与专家沟通"
+    },
+    {
+      "name": "index_menu_settings",
+      "value": "设置"
+    },
+    {
+      "name": "index_create_blank_section",
+      "value": "创建空白项目"
+    },
+    {
+      "name": "index_create_template_section",
+      "value": "基于模板创建项目"
+    },
+    {
+      "name": "index_blank_card_hint",
+      "value": "点击创建空白项目"
+    },
+    {
+      "name": "index_template_unnamed",
+      "value": "未命名模板"
+    },
+    {
+      "name": "index_version_label",
+      "value": "版本"
+    },
+    {
+      "name": "index_create_blank",
+      "value": "新建空白项目"
+    },
+    {
+      "name": "index_open_project",
+      "value": "打开项目包"
+    },
+    {
+      "name": "index_expert_chat",
+      "value": "专家对话"
+    },
+    {
+      "name": "index_recent_title",
+      "value": "最近项目"
+    },
+    {
+      "name": "index_recent_empty",
+      "value": "暂无最近打开的文件"
+    },
+    {
+      "name": "index_settings",
+      "value": "设置"
+    },
+    {
+      "name": "settings_title",
+      "value": "设置"
+    },
+    {
+      "name": "settings_placeholder",
+      "value": "设置页面将在 Phase 6 实现，当前为路由占位。"
+    },
+    {
+      "name": "settings_tab_general",
+      "value": "通用"
+    },
+    {
+      "name": "settings_tab_model",
+      "value": "模型"
+    },
+    {
+      "name": "settings_tab_experts",
+      "value": "专家"
+    },
+    {
+      "name": "settings_tab_web_search",
+      "value": "联网搜索"
+    },
+    {
+      "name": "settings_tab_about",
+      "value": "关于"
+    },
+    {
+      "name": "settings_theme_title",
+      "value": "主题"
+    },
+    {
+      "name": "settings_theme_light",
+      "value": "浅色"
+    },
+    {
+      "name": "settings_theme_dark",
+      "value": "深色"
+    },
+    {
+      "name": "settings_theme_system",
+      "value": "跟随系统"
+    },
+    {
+      "name": "settings_theme_hint",
+      "value": "主题切换将在后续版本应用到全局 UI"
+    },
+    {
+      "name": "settings_provider_label",
+      "value": "LLM Provider"
+    },
+    {
+      "name": "settings_base_url_label",
+      "value": "Base URL"
+    },
+    {
+      "name": "settings_model_id_label",
+      "value": "模型 ID"
+    },
+    {
+      "name": "settings_model_title",
+      "value": "模型配置"
+    },
+    {
+      "name": "settings_model_hint",
+      "value": "添加并管理多个 AI 模型。启用的模型可在聊天与专家沟通中选择；禁用的模型将保留配置但不显示。"
+    },
+    {
+      "name": "settings_model_add",
+      "value": "添加模型"
+    },
+    {
+      "name": "settings_model_add_title",
+      "value": "添加模型"
+    },
+    {
+      "name": "settings_model_edit_title",
+      "value": "编辑模型"
+    },
+    {
+      "name": "settings_model_back",
+      "value": "← 返回"
+    },
+    {
+      "name": "settings_model_form_hint",
+      "value": "保存凭据后，该模型可在聊天与专家沟通中使用。"
+    },
+    {
+      "name": "settings_model_name_label",
+      "value": "显示名称"
+    },
+    {
+      "name": "settings_model_name_placeholder",
+      "value": "例如：DeepSeek Chat、本地 Qwen3"
+    },
+    {
+      "name": "settings_model_enabled",
+      "value": "启用此模型"
+    },
+    {
+      "name": "settings_model_configured",
+      "value": "已配置"
+    },
+    {
+      "name": "settings_model_empty",
+      "value": "尚未添加模型，点击右上角「添加模型」开始配置。"
+    },
+    {
+      "name": "settings_model_edit",
+      "value": "编辑"
+    },
+    {
+      "name": "settings_model_delete",
+      "value": "删除"
+    },
+    {
+      "name": "settings_model_saved",
+      "value": "模型已保存"
+    },
+    {
+      "name": "settings_model_deleted",
+      "value": "模型已删除"
+    },
+    {
+      "name": "settings_api_key_label",
+      "value": "API Key"
+    },
+    {
+      "name": "settings_api_key_stored",
+      "value": "✓ 已加密保存 API Key（HUKS）"
+    },
+    {
+      "name": "settings_api_key_saved_placeholder",
+      "value": "已保存的 API Key"
+    },
+    {
+      "name": "settings_test_connection",
+      "value": "测试连接"
+    },
+    {
+      "name": "settings_testing",
+      "value": "测试中…"
+    },
+    {
+      "name": "settings_save",
+      "value": "保存设置"
+    },
+    {
+      "name": "settings_save_wip",
+      "value": "该功能正在开发中……"
+    },
+    {
+      "name": "settings_save_shortcuts",
+      "value": "保存快捷键"
+    },
+    {
+      "name": "settings_web_search_test",
+      "value": "连接测试"
+    },
+    {
+      "name": "shortcut_action_save_project",
+      "value": "保存项目"
+    },
+    {
+      "name": "shortcut_action_send_chat",
+      "value": "发送对话"
+    },
+    {
+      "name": "shortcut_action_open_help",
+      "value": "打开帮助"
+    },
+    {
+      "name": "shortcut_action_toggle_preview",
+      "value": "切换预览模式"
+    },
+    {
+      "name": "settings_saving",
+      "value": "保存中…"
+    },
+    {
+      "name": "settings_about_title",
+      "value": "关于 ProtoPE"
+    },
+    {
+      "name": "settings_about_subtitle",
+      "value": "应用介绍与联系方式"
+    },
+    {
+      "name": "settings_about_desc",
+      "value": "ProtoPE是基于人工智能实现 LLMtoProto 的工具，它可以实现你的任何想法，从输入框开始你的天才想法吧。"
+    },
+    {
+      "name": "settings_about_contact_creator",
+      "value": "Creator"
+    },
+    {
+      "name": "settings_about_contact_email",
+      "value": "E-mail"
+    },
+    {
+      "name": "settings_about_contact_wechat",
+      "value": "WeChat"
+    },
+    {
+      "name": "settings_about_contact_creator_value",
+      "value": "ZHANGXIN"
+    },
+    {
+      "name": "settings_about_contact_email_value",
+      "value": "me@youi.space"
+    },
+    {
+      "name": "settings_about_contact_wechat_value",
+      "value": "ZX_DES"
+    },
+    {
+      "name": "settings_about_privacy",
+      "value": "隐私政策"
+    },
+    {
+      "name": "settings_about_agreement",
+      "value": "用户协议"
+    },
+    {
+      "name": "settings_legal_privacy_title",
+      "value": "隐私政策"
+    },
+    {
+      "name": "settings_legal_agreement_title",
+      "value": "用户协议"
+    },
+    {
+      "name": "ai_generated_disclaimer",
+      "value": "内容由AI生成，请仔细甄别"
+    },
+    {
+      "name": "chat_ai_disclaimer_close",
+      "value": "关闭提示"
+    },
+    {
+      "name": "workspace_mode_label",
+      "value": "模式"
+    },
+    {
+      "name": "workspace_file_tree",
+      "value": "资源管理器"
+    },
+    {
+      "name": "workspace_resource_manager",
+      "value": "资源管理器"
+    },
+    {
+      "name": "workspace_resource_manager_more",
+      "value": "更多操作"
+    },
+    {
+      "name": "workspace_chat_panel",
+      "value": "AI 对话面板"
+    },
+    {
+      "name": "expert_chat_sidebar_toggle",
+      "value": "对话列表"
+    },
+    {
+      "name": "workspace_no_files",
+      "value": "暂无文件"
+    },
+    {
+      "name": "workspace_center_title",
+      "value": "工作区"
+    },
+    {
+      "name": "workspace_center_hint",
+      "value": "Phase 3 起将在此展示编辑器、预览与 AI 对话"
+    },
+    {
+      "name": "workspace_default_files_ok",
+      "value": "默认原型文件已就绪（index.html / styles.css / script.js）"
+    },
+    {
+      "name": "workspace_default_files_missing",
+      "value": "缺少部分默认原型文件"
+    },
+    {
+      "name": "workspace_right_panel",
+      "value": "右侧面板"
+    },
+    {
+      "name": "workspace_right_hint",
+      "value": "属性 / 对话 / 需求（Phase 4+）"
+    },
+    {
+      "name": "filetree_new_file",
+      "value": "新建文件"
+    },
+    {
+      "name": "filetree_new_folder",
+      "value": "新建文件夹"
+    },
+    {
+      "name": "filetree_upload",
+      "value": "上传"
+    },
+    {
+      "name": "filetree_open_in_browser",
+      "value": "在默认浏览器打开"
+    },
+    {
+      "name": "filetree_rename",
+      "value": "重命名"
+    },
+    {
+      "name": "filetree_delete",
+      "value": "删除"
+    },
+    {
+      "name": "filetree_new_file_title",
+      "value": "新建文件"
+    },
+    {
+      "name": "filetree_new_file_hint",
+      "value": "例如 page.html（须为白名单扩展名）"
+    },
+    {
+      "name": "filetree_new_folder_title",
+      "value": "新建文件夹"
+    },
+    {
+      "name": "filetree_new_folder_hint",
+      "value": "输入文件夹名称"
+    },
+    {
+      "name": "filetree_rename_title",
+      "value": "重命名"
+    },
+    {
+      "name": "filetree_rename_hint",
+      "value": "输入新名称"
+    },
+    {
+      "name": "filetree_delete_title",
+      "value": "确认删除"
+    },
+    {
+      "name": "filetree_delete_confirm",
+      "value": "删除"
+    },
+    {
+      "name": "dialog_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "dialog_close",
+      "value": "关闭"
+    },
+    {
+      "name": "filetree_row_more",
+      "value": "文件操作"
+    },
+    {
+      "name": "dialog_confirm",
+      "value": "确定"
+    },
+    {
+      "name": "preview_override_title",
+      "value": "预览覆盖"
+    },
+    {
+      "name": "preview_override_hint",
+      "value": "编辑后点击「应用覆盖」可在不保存的情况下即时预览（Phase 4b）"
+    },
+    {
+      "name": "preview_apply_override",
+      "value": "应用覆盖"
+    },
+    {
+      "name": "preview_clear_override",
+      "value": "清除覆盖"
+    },
+    {
+      "name": "preview_override_badge",
+      "value": "覆盖中"
+    },
+    {
+      "name": "workspace_save",
+      "value": "保存"
+    },
+    {
+      "name": "workspace_unsaved_title",
+      "value": "未保存的更改"
+    },
+    {
+      "name": "workspace_unsaved_message",
+      "value": "当前项目有未保存的更改，是否在离开前保存？"
+    },
+    {
+      "name": "workspace_unsaved_save",
+      "value": "保存"
+    },
+    {
+      "name": "workspace_unsaved_discard",
+      "value": "不保存"
+    },
+    {
+      "name": "workspace_saving",
+      "value": "保存中…"
+    },
+    {
+      "name": "workspace_export",
+      "value": "导出"
+    },
+    {
+      "name": "workspace_exporting",
+      "value": "导出中…"
+    },
+    {
+      "name": "export_preview_package",
+      "value": "导出预览包 (.protopep)"
+    },
+    {
+      "name": "export_template_package",
+      "value": "导出模板 (.protopet)"
+    },
+    {
+      "name": "export_html_zip",
+      "value": "导出 HTML ZIP"
+    },
+    {
+      "name": "export_template_name_title",
+      "value": "模板名称"
+    },
+    {
+      "name": "export_template_name_hint",
+      "value": "输入模板名称"
+    },
+    {
+      "name": "export_template_confirm",
+      "value": "导出模板"
+    },
+    {
+      "name": "chat_preview_readonly_hint",
+      "value": "预览模式下不可使用 AI 对话与写盘"
+    },
+    {
+      "name": "workspace_tab_create",
+      "value": "创建"
+    },
+    {
+      "name": "workspace_tab_requirements",
+      "value": "需求"
+    },
+    {
+      "name": "workspace_tab_preview",
+      "value": "预览"
+    },
+    {
+      "name": "workspace_tab_coming_soon",
+      "value": "该视图将在后续阶段实现"
+    },
+    {
+      "name": "chat_empty_title",
+      "value": "开始创建原型"
+    },
+    {
+      "name": "chat_empty_hint",
+      "value": "用自然语言描述页面，AI 将生成完整的演示页面并自动写入项目。"
+    },
+    {
+      "name": "chat_input_placeholder",
+      "value": "输入你的需求，让AI即刻实现"
+    },
+    {
+      "name": "chat_send",
+      "value": "发送"
+    },
+    {
+      "name": "chat_sending",
+      "value": "发送中…"
+    },
+    {
+      "name": "chat_abort",
+      "value": "停止"
+    },
+    {
+      "name": "chat_thinking_label",
+      "value": "思考中"
+    },
+    {
+      "name": "chat_thinking_process",
+      "value": "思考过程"
+    },
+    {
+      "name": "chat_thinking_chars",
+      "value": " 字"
+    },
+    {
+      "name": "chat_thinking_running",
+      "value": "思考中…"
+    },
+    {
+      "name": "chat_thinking_expand",
+      "value": "展开"
+    },
+    {
+      "name": "chat_thinking_collapse",
+      "value": "收起"
+    },
+    {
+      "name": "chat_generating",
+      "value": "生成中…"
+    },
+    {
+      "name": "chat_step_running",
+      "value": "进行中"
+    },
+    {
+      "name": "chat_step_done",
+      "value": "已完成"
+    },
+    {
+      "name": "chat_step_failed",
+      "value": "失败"
+    },
+    {
+      "name": "write_permission_title",
+      "value": "允许 AI 写入文件？"
+    },
+    {
+      "name": "write_permission_message",
+      "value": "AI 请求写入以下数量的文件到项目"
+    },
+    {
+      "name": "write_permission_once",
+      "value": "本次允许"
+    },
+    {
+      "name": "write_permission_always",
+      "value": "始终允许"
+    },
+    {
+      "name": "write_permission_deny",
+      "value": "拒绝"
+    },
+    {
+      "name": "requirements_panel_title",
+      "value": "需求列表"
+    },
+    {
+      "name": "requirements_empty_title",
+      "value": "暂无需求"
+    },
+    {
+      "name": "requirements_empty_hint",
+      "value": "点击右上角「添加需求」创建，或在预览中选取元素"
+    },
+    {
+      "name": "requirements_add_page",
+      "value": "页面需求"
+    },
+    {
+      "name": "requirements_add",
+      "value": "添加需求"
+    },
+    {
+      "name": "requirements_create_title",
+      "value": "创建需求"
+    },
+    {
+      "name": "requirements_back",
+      "value": "返回"
+    },
+    {
+      "name": "requirements_detail_title",
+      "value": "需求详情"
+    },
+    {
+      "name": "requirements_name_placeholder",
+      "value": "需求名称"
+    },
+    {
+      "name": "requirements_scope_label",
+      "value": "作用域"
+    },
+    {
+      "name": "requirements_selector_label",
+      "value": "选择器："
+    },
+    {
+      "name": "requirements_description_label",
+      "value": "描述（Markdown）"
+    },
+    {
+      "name": "requirements_description_placeholder",
+      "value": "输入需求说明，支持 Markdown"
+    },
+    {
+      "name": "requirements_attachments_label",
+      "value": "附件"
+    },
+    {
+      "name": "requirements_add_attachment",
+      "value": "上传"
+    },
+    {
+      "name": "requirements_remove_attachment",
+      "value": "移除"
+    },
+    {
+      "name": "requirements_save",
+      "value": "保存需求"
+    },
+    {
+      "name": "requirements_save_dirty",
+      "value": "保存需求 *"
+    },
+    {
+      "name": "requirements_delete",
+      "value": "删除"
+    },
+    {
+      "name": "requirements_select_hint",
+      "value": "选择左侧需求项查看详情"
+    },
+    {
+      "name": "preview_select_element",
+      "value": "选取元素"
+    },
+    {
+      "name": "preview_tool_select",
+      "value": "选取"
+    },
+    {
+      "name": "preview_add_requirement",
+      "value": "添加需求"
+    },
+    {
+      "name": "preview_tool_add",
+      "value": "添加"
+    },
+    {
+      "name": "preview_requirement_markers",
+      "value": "需求标记"
+    },
+    {
+      "name": "preview_tool_mark",
+      "value": "标记"
+    },
+    {
+      "name": "preview_refresh",
+      "value": "刷新预览"
+    },
+    {
+      "name": "preview_welcome_title",
+      "value": "欢迎使用 ProtoPE"
+    },
+    {
+      "name": "preview_welcome_subtitle",
+      "value": "在聊天面板中描述你的创意，生成的原型会在这里实时预览"
+    },
+    {
+      "name": "preview_welcome_hint",
+      "value": "生成页面后，预览区将自动显示原型首页"
+    },
+    {
+      "name": "preview_empty_page_label",
+      "value": "暂无预览页面"
+    },
+    {
+      "name": "expert_chat_title",
+      "value": "专家对话"
+    },
+    {
+      "name": "expert_chat_subtitle",
+      "value": "UI/UX 咨询模式，不写项目文件"
+    },
+    {
+      "name": "expert_conversations_title",
+      "value": "会话"
+    },
+    {
+      "name": "expert_new_conversation",
+      "value": "新建"
+    },
+    {
+      "name": "expert_conversations_empty",
+      "value": "暂无会话，点击新建开始咨询"
+    },
+    {
+      "name": "expert_conversations_empty_hint",
+      "value": "暂无消息"
+    },
+    {
+      "name": "expert_pinned_badge",
+      "value": "置顶"
+    },
+    {
+      "name": "expert_empty_title",
+      "value": "开始专家咨询"
+    },
+    {
+      "name": "expert_empty_hint",
+      "value": "可咨询产品设计、交互流程、需求分析等问题，不会修改项目文件"
+    },
+    {
+      "name": "expert_input_placeholder",
+      "value": "输入咨询问题，输入 @ 可选择专家角色"
+    },
+    {
+      "name": "expert_role_default",
+      "value": "通用顾问"
+    },
+    {
+      "name": "expert_web_search_toggle",
+      "value": "联网搜索"
+    },
+    {
+      "name": "expert_search_sources_title",
+      "value": "引用来源"
+    },
+    {
+      "name": "settings_web_search_title",
+      "value": "搜索 Provider"
+    },
+    {
+      "name": "settings_web_search_provider",
+      "value": "Provider"
+    },
+    {
+      "name": "settings_web_search_bocha",
+      "value": "博查"
+    },
+    {
+      "name": "settings_web_search_metaso",
+      "value": "秘塔"
+    },
+    {
+      "name": "settings_web_search_count",
+      "value": "结果条数（1-10）"
+    },
+    {
+      "name": "settings_web_search_api_key",
+      "value": "联网搜索 API Key"
+    },
+    {
+      "name": "settings_web_search_hint",
+      "value": "在专家对话中开启「联网搜索」时将使用此配置"
+    },
+    {
+      "name": "settings_expert_title",
+      "value": "专家配置"
+    },
+    {
+      "name": "settings_expert_hint",
+      "value": "配置专家名称与提示词，在专家对话中输入 @ 可选择并关联专家能力"
+    },
+    {
+      "name": "settings_expert_add_title",
+      "value": "新增专家"
+    },
+    {
+      "name": "settings_expert_edit_title",
+      "value": "编辑专家"
+    },
+    {
+      "name": "settings_expert_name_label",
+      "value": "专家名称"
+    },
+    {
+      "name": "settings_expert_name_placeholder",
+      "value": "例如：产品顾问"
+    },
+    {
+      "name": "settings_expert_prompt_label",
+      "value": "专家提示词"
+    },
+    {
+      "name": "settings_expert_prompt_placeholder",
+      "value": "描述该专家的角色、擅长领域与回答风格"
+    },
+    {
+      "name": "settings_expert_save",
+      "value": "保存专家"
+    },
+    {
+      "name": "settings_expert_new",
+      "value": "新建"
+    },
+    {
+      "name": "settings_expert_edit",
+      "value": "编辑"
+    },
+    {
+      "name": "settings_expert_delete",
+      "value": "删除"
+    },
+    {
+      "name": "settings_expert_list_title",
+      "value": "已配置专家"
+    },
+    {
+      "name": "settings_expert_list_empty",
+      "value": "暂无专家，请新增或使用默认内置专家"
+    },
+    {
+      "name": "expert_mention_title",
+      "value": "选择专家"
+    },
+    {
+      "name": "expert_mention_empty",
+      "value": "没有匹配的专家，请先在设置中配置"
+    },
+    {
+      "name": "expert_mention_active",
+      "value": "当前专家："
+    },
+    {
+      "name": "expert_message_copy",
+      "value": "复制回复"
+    },
+    {
+      "name": "expert_message_download",
+      "value": "下载 Markdown"
+    },
+    {
+      "name": "expert_message_delete",
+      "value": "删除回复"
+    },
+    {
+      "name": "expert_message_copied",
+      "value": "已复制到剪贴板"
+    },
+    {
+      "name": "expert_message_downloaded",
+      "value": "Markdown 已保存"
+    },
+    {
+      "name": "expert_message_deleted",
+      "value": "已删除该组问答"
+    },
+    {
+      "name": "settings_tab_templates",
+      "value": "模板"
+    },
+    {
+      "name": "settings_tab_shortcuts",
+      "value": "快捷键"
+    },
+    {
+      "name": "settings_template_title",
+      "value": "模板管理"
+    },
+    {
+      "name": "settings_template_hint",
+      "value": "添加 .protopet 模板包到本机模板库，可在首页基于模板创建项目"
+    },
+    {
+      "name": "settings_template_add",
+      "value": "添加模板"
+    },
+    {
+      "name": "settings_template_delete",
+      "value": "删除"
+    },
+    {
+      "name": "settings_template_empty",
+      "value": "暂无模板，请先添加 .protopet 文件"
+    },
+    {
+      "name": "settings_shortcuts_title",
+      "value": "快捷键"
+    },
+    {
+      "name": "settings_shortcuts_hint",
+      "value": "常用快捷键绑定（2in1 外接键盘场景），保存后在工作区生效"
+    },
+    {
+      "name": "index_templates_title",
+      "value": "基于模板创建"
+    },
+    {
+      "name": "index_help_manual",
+      "value": "帮助手册"
+    },
+    {
+      "name": "help_manual_title",
+      "value": "帮助手册"
+    },
+    {
+      "name": "help_manual_search_placeholder",
+      "value": "搜索帮助内容"
+    },
+    {
+      "name": "help_manual_empty",
+      "value": "未找到匹配内容"
+    },
+    {
+      "name": "preview_canvas_mode",
+      "value": "概览"
+    },
+    {
+      "name": "chat_plan_confirm_title",
+      "value": "请确认执行计划"
+    },
+    {
+      "name": "chat_plan_requirements",
+      "value": "需求梳理"
+    },
+    {
+      "name": "chat_plan_tasks",
+      "value": "执行计划"
+    },
+    {
+      "name": "chat_plan_confirm",
+      "value": "确认开始生成"
+    },
+    {
+      "name": "chat_plan_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "chat_plan_confirmed",
+      "value": "已确认，正在生成…"
+    },
+    {
+      "name": "chat_plan_cancelled",
+      "value": "已取消计划"
+    }
+  ]
+}

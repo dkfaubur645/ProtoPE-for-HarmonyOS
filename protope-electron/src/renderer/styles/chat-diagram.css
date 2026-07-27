@@ -1,0 +1,109 @@
+.chat-diagram-block {
+  @apply bg-surface-elevated;
+}
+
+.chat-diagram-body {
+  @apply min-h-[120px];
+}
+
+.chat-diagram-placeholder {
+  @apply flex items-center justify-center min-h-[120px] px-4 text-[12px] text-foreground-muted;
+}
+
+.chat-diagram-error {
+  @apply p-3;
+}
+
+.chat-diagram-canvas {
+  @apply flex items-center justify-center min-h-[120px];
+}
+
+.chat-diagram-canvas svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.chat-echarts-canvas {
+  width: 100%;
+  min-height: 240px;
+}
+
+[data-theme='dark'] .chat-diagram-canvas {
+  @apply bg-[#171717];
+}
+
+[data-theme='light'] .chat-diagram-canvas,
+:root:not([data-theme='dark']) .chat-diagram-canvas {
+  @apply bg-white;
+}
+
+[data-theme='dark'] .chat-echarts-canvas {
+  background: #171717;
+}
+
+[data-theme='light'] .chat-echarts-canvas,
+:root:not([data-theme='dark']) .chat-echarts-canvas {
+  background: #ffffff;
+}
+
+.chat-diagram-canvas--fullscreen {
+  min-height: auto;
+}
+
+.chat-diagram-canvas--fullscreen svg {
+  max-width: none;
+}
+
+.chat-echarts-canvas--fullscreen {
+  width: min(960px, 90vw);
+  height: min(640px, 70vh);
+  min-height: 480px;
+}
+
+.chat-diagram-fullscreen-content .chat-diagram-canvas,
+.chat-diagram-fullscreen-content .chat-echarts-canvas {
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.chat-diagram-fullscreen-viewport {
+  touch-action: none;
+  overflow: hidden;
+}
+
+.chat-diagram-fullscreen-viewport.cursor-grab:active {
+  cursor: grabbing;
+}
+
+.chat-diagram-fullscreen-toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.35);
+  transform: translateX(-50%);
+}
+
+.chat-diagram-fullscreen-toolbar-zoom {
+  min-width: 52px;
+  padding: 0 4px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-foreground-muted);
+}
+
+.chat-diagram-fullscreen-toolbar-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: rgb(255 255 255 / 0.12);
+}
